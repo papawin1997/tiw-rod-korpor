@@ -14,6 +14,12 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Chart.js for Analytics -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- KaTeX สำหรับสูตร $...$ ในข้อสอบ -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+    <!-- ข้อสอบจาก ex/*.md สร้างด้วย node tools/convert-ex.js -->
+    <script src="questions-ex.js"></script>
 
     <script>
         tailwind.config = {
@@ -481,6 +487,10 @@
                             </h5>
                             <p id="tutor-shortcut-text" class="text-xs sm:text-sm text-amber-950 leading-relaxed"></p>
                         </div>
+                        <button id="tutor-ai-btn" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-medium flex items-center gap-2 shadow">
+                            <i class="fa-solid fa-robot text-gold-400"></i>
+                            <span>ถาม AI เกี่ยวกับข้อนี้</span>
+                        </button>
                     </div>
                 </div>
 
@@ -819,6 +829,26 @@
                 <button onclick="document.getElementById('reset-modal').classList.add('hidden')" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-medium">ยกเลิก</button>
                 <button onclick="executeResetProgress()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">ยืนยันการล้างข้อมูล</button>
             </div>
+        </div>
+    </div>
+
+    <!-- AI Chat Modal -->
+    <div id="ai-modal" class="hidden fixed inset-0 bg-navy-950/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="px-5 py-3 bg-navy-900 text-white flex items-center gap-3">
+                <i class="fa-solid fa-robot text-gold-400 text-lg"></i>
+                <div class="min-w-0 flex-grow">
+                    <p class="font-heading font-bold text-sm">ถาม AI เกี่ยวกับข้อนี้</p>
+                    <p id="ai-modal-sub" class="text-xs text-navy-200 truncate"></p>
+                </div>
+                <button onclick="clearAiChat()" class="text-xs text-navy-200 hover:text-white shrink-0"><i class="fa-solid fa-trash-can mr-1"></i>ล้างแชทข้อนี้</button>
+                <button onclick="closeAiChat()" aria-label="ปิด" class="text-navy-200 hover:text-white text-lg shrink-0"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="ai-messages" class="flex-grow overflow-y-auto p-4 space-y-3 bg-slate-50"></div>
+            <form onsubmit="sendAiMessage(event)" class="p-3 border-t border-slate-200 flex gap-2">
+                <input id="ai-input" autocomplete="off" placeholder="เช่น ทำไมข้อที่ฉันเลือกถึงผิด / ขอวิธีคิดที่เร็วกว่านี้" class="flex-grow rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-navy-800 focus:outline-none">
+                <button id="ai-send-btn" type="submit" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold disabled:opacity-40"><i class="fa-solid fa-paper-plane"></i></button>
+            </form>
         </div>
     </div>
 
@@ -1365,6 +1395,12 @@
                 shortcut: 'คนให้สินบน = มาตรา 144 (แค่เอ่ยปากให้ก็ผิดแล้ว) | เจ้าพนักงานเรียกรับสินบน = มาตรา 149'
             }
         ];
+        if (typeof QUESTION_BANK_EX !== 'undefined') QUESTION_BANK.push(...QUESTION_BANK_EX);
+
+        // แปลง $...$ เป็นสูตร (ถ้าโหลด KaTeX ไม่ได้ก็แสดงข้อความดิบ)
+        function renderMath(el) {
+            if (window.renderMathInElement) renderMathInElement(el, { delimiters: [{ left: '$', right: '$', display: false }], throwOnError: false });
+        }
 
         // ==========================================
         // 2. APPLICATION STATE & LOCAL STORAGE
@@ -1733,6 +1769,8 @@
 
                 document.getElementById('tutor-explanation-text').textContent = q.explanation;
                 document.getElementById('tutor-shortcut-text').textContent = q.shortcut;
+                document.getElementById('tutor-shortcut-box').classList.toggle('hidden', !q.shortcut);
+                document.getElementById('tutor-ai-btn').onclick = () => openAiChat(q.id, previousSelection);
                 expBox.classList.remove('hidden');
             } else {
                 expBox.classList.add('hidden');
@@ -1741,6 +1779,7 @@
             // Nav buttons state
             document.getElementById('btn-prev-q').disabled = tutorState.currentIndex === 0;
             document.getElementById('btn-next-q').disabled = tutorState.currentIndex === list.length - 1;
+            renderMath(document.getElementById('tutor-question-container'));
         }
 
         function handleTutorAnswer(selectedIndex) {
@@ -1848,6 +1887,7 @@
                     </div>
                 `;
             }).join('');
+            renderMath(container);
         }
 
         function removeBookmarkAndRefresh(qId) {
@@ -2008,6 +2048,7 @@
 
             document.getElementById('mock-prev-btn').disabled = mockState.currentIndex === 0;
             document.getElementById('mock-next-btn').disabled = mockState.currentIndex === mockState.questions.length - 1;
+            renderMath(document.getElementById('mock-active-screen'));
         }
 
         function navMockQuestion(delta) {
@@ -2133,10 +2174,12 @@
                             <p class="${isCorrect ? 'text-emerald-700' : 'text-rose-700'}"><strong>คำตอบของคุณ:</strong> ${userText}</p>
                             ${!isCorrect ? `<p class="text-emerald-800"><strong>เฉลยที่ถูกต้อง:</strong> ${thaiChoices[q.answer]} ${q.options[q.answer]}</p>` : ''}
                             <p class="text-slate-600 pt-1 border-t border-slate-200/70 mt-1 whitespace-pre-line"><strong>วิธีคิด:</strong> ${q.explanation}</p>
+                            <button onclick="openAiChat('${q.id}', ${userAns === undefined ? 'undefined' : userAns})" class="mt-1 font-semibold text-navy-800 hover:underline"><i class="fa-solid fa-robot mr-1"></i>ถาม AI เกี่ยวกับข้อนี้</button>
                         </div>
                     </div>
                 `;
             }).join('');
+            renderMath(reviewList);
         }
 
         function resetMockToSetup() {
@@ -2179,6 +2222,152 @@
             renderTutorQuestion();
             renderBookmarksList();
             showToast('รีเซ็ตข้อมูลสถิติทั้งหมดเรียบร้อยแล้ว');
+        }
+
+        // ==========================================
+        // AI CHAT (Gemini) — ถามต่อรายข้อ, ประวัติเก็บแยกจาก appState
+        // ==========================================
+        const AI_MODEL = 'gemini-flash-latest';
+        const AI_MAX_MESSAGES = 20;
+        const AI_KEY_STORAGE = 'tiwrod_gemini_key';
+        const AI_CHATS_STORAGE = 'tiwrod_ai_chats';
+        let aiChat = { qId: null, selected: undefined };
+        let aiPending = {}; // { questionId: true } ระหว่างรอคำตอบ
+
+        function loadAiChats() {
+            try {
+                return JSON.parse(localStorage.getItem(AI_CHATS_STORAGE)) || {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveAiChats(chats) {
+            try {
+                localStorage.setItem(AI_CHATS_STORAGE, JSON.stringify(chats));
+            } catch (e) {
+                console.warn('Could not save AI chats:', e);
+            }
+        }
+
+        function openAiChat(qId, selected) {
+            const q = QUESTION_BANK.find(item => item.id === qId);
+            aiChat = { qId, selected };
+            document.getElementById('ai-modal-sub').textContent = `${q.subtopic} • ${q.question.split('\n')[0]}`;
+            renderMath(document.getElementById('ai-modal-sub'));
+            document.getElementById('ai-modal').classList.remove('hidden');
+            renderAiMessages();
+            document.getElementById('ai-input').focus();
+        }
+
+        function closeAiChat() {
+            document.getElementById('ai-modal').classList.add('hidden');
+            aiChat.qId = null;
+        }
+
+        function clearAiChat() {
+            const chats = loadAiChats();
+            delete chats[aiChat.qId];
+            saveAiChats(chats);
+            renderAiMessages();
+        }
+
+        function renderAiMessages() {
+            const box = document.getElementById('ai-messages');
+            const msgs = loadAiChats()[aiChat.qId] || [];
+            box.innerHTML = msgs.length ? '' : '<p class="text-center text-xs text-slate-400 mt-6">AI เห็นโจทย์ เฉลย และคำตอบที่คุณเลือกแล้ว ถามต่อได้เลย</p>';
+
+            const bubble = (text, cls) => {
+                const div = document.createElement('div');
+                div.className = 'max-w-[85%] px-4 py-2.5 rounded-2xl text-sm leading-relaxed whitespace-pre-line ' + cls;
+                div.textContent = text;
+                box.appendChild(div);
+            };
+            msgs.forEach(m => bubble(m.text,
+                m.role === 'user' ? 'ml-auto bg-navy-900 text-white' :
+                m.role === 'error' ? 'bg-rose-50 border border-rose-200 text-rose-800' :
+                'bg-white border border-slate-200 text-slate-800'));
+            if (aiPending[aiChat.qId]) bubble('กำลังคิด…', 'bg-white border border-slate-200 text-slate-400 animate-pulse');
+
+            document.getElementById('ai-send-btn').disabled = !!aiPending[aiChat.qId];
+            renderMath(box);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function buildAiContext(q, selected) {
+            const L = ['ก', 'ข', 'ค', 'ง'];
+            return [
+                'คุณคือติวเตอร์สอบ ก.พ. ภาค ก. ตอบเป็นภาษาไทย กระชับ ตรงประเด็น เป็นข้อความธรรมดา ห้ามใช้ markdown (เช่น ** หรือ #) ถ้ามีสูตรคณิตให้ครอบด้วย $...$',
+                'ยึดเฉลยด้านล่างเป็นหลัก ถ้าเห็นว่าเฉลยน่าจะผิดให้บอกพร้อมเหตุผล ถ้าไม่แน่ใจเลขมาตราหรือรายละเอียดกฎหมายให้บอกตรง ๆ ว่าไม่แน่ใจ',
+                '--- ข้อสอบที่ผู้เรียนกำลังถาม ---',
+                `วิชา: ${q.categoryName} / ${q.subtopic}`,
+                q.passage ? `บทความ/เงื่อนไข: ${q.passage}` : '',
+                `โจทย์: ${q.question}`,
+                ...q.options.map((opt, i) => `${L[i]}. ${opt}`),
+                `เฉลย: ${L[q.answer]}. ${q.options[q.answer]}`,
+                `คำอธิบาย: ${q.explanation}`,
+                q.shortcut ? `สูตรลัด: ${q.shortcut}` : '',
+                `ผู้เรียนเลือก: ${selected === undefined ? 'ยังไม่ได้ตอบ' : `${L[selected]}. ${q.options[selected]}`}`
+            ].filter(Boolean).join('\n');
+        }
+
+        async function sendAiMessage(event) {
+            event.preventDefault();
+            const input = document.getElementById('ai-input');
+            const text = input.value.trim();
+            const { qId, selected } = aiChat;
+            if (!text || !qId || aiPending[qId]) return;
+
+            let key = localStorage.getItem(AI_KEY_STORAGE);
+            if (!key) {
+                key = (prompt('ใส่ Gemini API key (สร้างฟรีที่ aistudio.google.com/apikey)\nkey จะเก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น') || '').trim();
+                if (!key) return;
+                localStorage.setItem(AI_KEY_STORAGE, key);
+            }
+
+            const chats = loadAiChats();
+            chats[qId] = [...(chats[qId] || []), { role: 'user', text }].slice(-AI_MAX_MESSAGES);
+            saveAiChats(chats);
+            input.value = '';
+            aiPending[qId] = true;
+            renderAiMessages();
+
+            // ข้ามข้อความ error และคำถามที่ได้ error กลับมา ไม่ส่งให้ AI
+            const history = chats[qId];
+            const contents = history
+                .filter((m, i) => m.role !== 'error' && history[i + 1]?.role !== 'error')
+                .map(m => ({ role: m.role, parts: [{ text: m.text }] }));
+            while (contents[0]?.role === 'model') contents.shift(); // หลังตัดเหลือ 20 ข้อความ ต้องเริ่มด้วยคำถามของผู้ใช้
+
+            let reply;
+            try {
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${AI_MODEL}:generateContent`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+                    body: JSON.stringify({
+                        systemInstruction: { parts: [{ text: buildAiContext(QUESTION_BANK.find(item => item.id === qId), selected) }] },
+                        contents
+                    })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    const msg = data.error?.message || `HTTP ${res.status}`;
+                    // key ผิด/ไม่มีสิทธิ์: ลบทิ้ง ครั้งหน้าจะถามใหม่
+                    if (res.status === 403 || /API key/i.test(msg)) localStorage.removeItem(AI_KEY_STORAGE);
+                    throw new Error(msg);
+                }
+                const answer = (data.candidates?.[0]?.content?.parts || []).map(part => part.text || '').join('').trim();
+                reply = { role: 'model', text: answer || '(AI ไม่ได้ส่งคำตอบกลับมา)' };
+            } catch (e) {
+                reply = { role: 'error', text: 'เกิดข้อผิดพลาด: ' + e.message };
+            }
+
+            // โหลดใหม่หลัง await เผื่อระหว่างรอมีการล้างแชทหรือเปิดข้ออื่น
+            const latest = loadAiChats();
+            latest[qId] = [...(latest[qId] || []), reply].slice(-AI_MAX_MESSAGES);
+            saveAiChats(latest);
+            delete aiPending[qId];
+            if (aiChat.qId === qId) renderAiMessages();
         }
 
         function shuffleArray(arr) {
