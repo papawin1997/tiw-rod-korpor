@@ -21,7 +21,9 @@
 วางไฟล์ `.md` รูปแบบเดียวกับ `ex/3_1.md` ไว้ใน `ex/` แล้วรัน `node tools/convert-ex.js` จะสร้าง `questions-ex.js` ใหม่ (ถ้ารูปแบบผิดจะหยุดพร้อมบอกไฟล์และเลขข้อ) สูตรเขียนเป็น LaTeX ใน `$...$` แสดงผลด้วย KaTeX จึงห้ามใช้ `$` แทนเงินดอลลาร์
 
 ## Gemini API key
-กดถาม AI ครั้งแรกจะขอ key (สร้างฟรีที่ aistudio.google.com/apikey) เก็บใน LocalStorage key `tiwrod_gemini_key` ถ้า key ผิดจะลบทิ้งแล้วขอใหม่ อย่า commit key ลง repo
+สร้าง key ฟรีที่ aistudio.google.com/apikey แล้วเลือกวิธีใดวิธีหนึ่ง
+- **ไฟล์ config (แนะนำ):** คัดลอก `config.example.js` เป็น `config.js` แล้วใส่ key (`config.js` อยู่ใน `.gitignore` ห้าม `git add -f`) ถ้า key ผิดต้องแก้ในไฟล์เอง
+- **ใส่ผ่านเว็บ:** ถ้าไม่มี `config.js` กดถาม AI ครั้งแรกจะขอ key แล้วเก็บใน LocalStorage key `tiwrod_gemini_key` ถ้า key ผิดจะลบทิ้งแล้วขอใหม่
 
 ## ที่มา
 เริ่มจากไฟล์ `code_artifact.html` (ชื่อเดิม "OCSC Smart Tutor") เปลี่ยนเฉพาะชื่อที่แสดงผลเป็น "ติวรอด ก.พ."

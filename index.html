@@ -20,6 +20,8 @@
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
     <!-- ข้อสอบจาก ex/*.md สร้างด้วย node tools/convert-ex.js -->
     <script src="questions-ex.js"></script>
+    <!-- Gemini API key (ไม่ขึ้น git) คัดลอกจาก config.example.js ถ้าไม่มีไฟล์นี้จะถาม key ตอนใช้แชท -->
+    <script src="config.js"></script>
 
     <script>
         tailwind.config = {
@@ -2318,7 +2320,7 @@
             const { qId, selected } = aiChat;
             if (!text || !qId || aiPending[qId]) return;
 
-            let key = localStorage.getItem(AI_KEY_STORAGE);
+            let key = (typeof GEMINI_API_KEY !== 'undefined' && GEMINI_API_KEY) || localStorage.getItem(AI_KEY_STORAGE);
             if (!key) {
                 key = (prompt('ใส่ Gemini API key (สร้างฟรีที่ aistudio.google.com/apikey)\nkey จะเก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น') || '').trim();
                 if (!key) return;
