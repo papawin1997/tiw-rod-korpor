@@ -2,14 +2,15 @@
 <html lang="th">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#F6F5F1">
     <title>ติวรอด ก.พ. - ระบบติวและคลังข้อสอบ ก.พ. ภาค ก. ครบวงจร</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Sarabun & Prompt -->
+    <!-- Google Fonts: Anuphan (หัวข้อ) + IBM Plex Sans Thai (เนื้อหา) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Chart.js for Analytics -->
@@ -24,386 +25,410 @@
     <script src="config.js"></script>
 
     <script>
+        // โทนสี: navy = หมึก (สีหลัก), gold = ดาวเรือง (สีเน้นสีเดียว), paper = พื้นกระดาษ
+        // คงชื่อ navy / gold ไว้เพราะ JS สร้าง class เหล่านี้อยู่หลายจุด
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Sarabun', 'sans-serif'],
-                        heading: ['Prompt', 'sans-serif'],
+                        sans: ['"IBM Plex Sans Thai"', 'system-ui', 'sans-serif'],
+                        heading: ['Anuphan', '"IBM Plex Sans Thai"', 'sans-serif'],
                     },
                     colors: {
                         navy: {
-                            50: '#f0f4f8',
-                            100: '#d9e2ec',
-                            200: '#bcccdc',
-                            300: '#9fb3c8',
-                            400: '#829ab1',
-                            500: '#627d98',
-                            600: '#486581',
-                            700: '#334e68',
-                            800: '#243b53',
-                            900: '#102a43',
-                            950: '#0a1929',
+                            50: '#f2f4f8',
+                            100: '#e3e7ef',
+                            200: '#c7cfdd',
+                            300: '#9da9bf',
+                            400: '#6f7e99',
+                            500: '#4e5d78',
+                            600: '#3a4862',
+                            700: '#2b3850',
+                            800: '#1e2a3f',
+                            900: '#151e2f',
+                            950: '#0c1220',
                         },
                         gold: {
-                            50: '#fffbeb',
-                            100: '#fef3c7',
-                            200: '#fde68a',
-                            300: '#fcd34d',
-                            400: '#fbbf24',
-                            500: '#f59e0b',
-                            600: '#d97706',
-                            700: '#b45309',
-                        }
-                    }
+                            50: '#fff8eb',
+                            100: '#fdebc8',
+                            200: '#fad58f',
+                            300: '#f6bc55',
+                            400: '#f0a52e',
+                            500: '#e08e14',
+                            600: '#c0720c',
+                            700: '#985710',
+                            800: '#7a4512',
+                        },
+                        paper: '#f6f5f1',
+                        line: '#e6e3da',
+                    },
+                    keyframes: {
+                        'fade-in': {
+                            '0%': { opacity: '0', transform: 'translateY(6px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                    },
+                    animation: {
+                        'fade-in': 'fade-in 220ms ease-out both',
+                    },
                 }
             }
         }
     </script>
-    <style>
-        body {
-            font-family: 'Sarabun', sans-serif;
-            background-color: #f4f6f9;
-            color: #1e293b;
+    <style type="text/tailwindcss">
+        @layer base {
+            html { -webkit-text-size-adjust: 100%; }
+            body {
+                @apply bg-paper text-navy-900 font-sans antialiased;
+                font-size: 16px;
+                line-height: 1.6;
+            }
+            h1, h2, h3, h4, h5 { @apply font-heading; line-height: 1.35; }
+            button, [role="button"], select, summary { @apply cursor-pointer; }
+            :focus-visible { outline: 2px solid #e08e14; outline-offset: 2px; border-radius: 10px; }
+            code { @apply px-1.5 py-0.5 rounded-md bg-navy-50 text-navy-800 text-[0.9em]; }
+            ::selection { background: #fdebc8; }
         }
-        h1, h2, h3, h4, .font-heading {
-            font-family: 'Prompt', sans-serif;
+        @layer components {
+            /* การ์ดพื้นฐาน: ใช้ชื่อ glass-card เดิมเพราะ JS ยังสร้าง class นี้ */
+            .glass-card, .card {
+                @apply bg-white border border-line;
+                box-shadow: 0 1px 2px rgba(21, 30, 47, 0.04), 0 4px 16px -8px rgba(21, 30, 47, 0.08);
+            }
+            .eyebrow { @apply text-sm font-medium text-navy-500; }
+
+            /* ปุ่ม */
+            .btn {
+                @apply inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl text-sm font-semibold font-heading
+                       transition-colors duration-150 disabled:opacity-40 disabled:cursor-not-allowed;
+            }
+            .btn-primary { @apply bg-navy-900 text-white hover:bg-navy-800; }
+            .btn-accent { @apply bg-gold-400 text-navy-950 hover:bg-gold-300; }
+            .btn-outline { @apply bg-white border border-line text-navy-800 hover:bg-navy-50 hover:border-navy-200; }
+            .btn-ghost-dark { @apply text-white border border-white/20 hover:bg-white/10; }
+
+            /* เมนูหลัก */
+            .nav-link {
+                @apply inline-flex items-center gap-2 h-10 px-3.5 rounded-full text-sm font-medium font-heading whitespace-nowrap
+                       text-navy-600 hover:text-navy-900 hover:bg-navy-50 transition-colors duration-150;
+            }
+            .nav-link[aria-current="page"] { @apply bg-navy-900 text-white hover:bg-navy-900 hover:text-white; }
+            .nav-link[aria-current="page"] i { @apply text-gold-300; }
+            .tab-link {
+                @apply flex flex-col items-center justify-center gap-0.5 flex-1 min-h-[56px] text-xs font-medium font-heading text-navy-500 transition-colors;
+            }
+            .tab-link i { @apply text-lg; }
+            .tab-link[aria-current="page"] { @apply text-navy-900; }
+            .tab-link[aria-current="page"] i { @apply text-gold-500; }
+
+            /* ตัวเลือกแบบ segmented (วุฒิ, แท็บสรุปสูตร) */
+            .seg { @apply inline-flex items-center p-1 rounded-xl bg-navy-50 border border-line; }
+            .seg-btn {
+                @apply inline-flex items-center gap-2 min-h-[36px] px-3 rounded-lg text-sm font-medium font-heading text-navy-600
+                       hover:text-navy-900 transition-colors duration-150 whitespace-nowrap;
+            }
+            .seg-btn[aria-pressed="true"], .seg-btn[aria-selected="true"] { @apply bg-white text-navy-900 shadow-sm; }
+
+            /* การ์ดเลือกชุดสอบ */
+            .choice-card { @apply cursor-pointer text-left rounded-2xl p-4 border-2 border-line bg-white hover:border-navy-300 transition-colors; }
+            .choice-card[aria-pressed="true"] { @apply border-navy-900 bg-navy-50; }
+
+            .chip { @apply inline-flex items-center px-2.5 py-1 rounded-lg bg-navy-50 text-navy-700 text-xs font-medium; }
+            .field {
+                @apply w-full min-h-[44px] rounded-xl border border-line bg-white px-3.5 text-sm font-medium text-navy-900
+                       focus:border-navy-400 focus:outline-none focus:ring-2 focus:ring-gold-300;
+            }
+            .label { @apply block text-sm font-semibold text-navy-700 mb-1.5; }
+
+            /* ตัวเลือกคำตอบ */
+            .option-btn { transition: border-color 150ms ease, background-color 150ms ease; }
+            .option-btn:hover:not(:disabled) { @apply border-navy-300 bg-navy-50/60; }
+
+            /* แถบความแม่นยำ + เส้นเกณฑ์ผ่าน */
+            .meter { @apply relative w-full h-2 rounded-full bg-navy-100; }
+            .meter-req { @apply absolute -top-1 -bottom-1 w-0.5 rounded-full bg-rose-500; transform: translateX(-50%); }
+
+            .prose-cheat { @apply text-[15px] text-navy-700 space-y-2.5 list-disc pl-5 marker:text-navy-300; }
+            .prose-cheat strong { @apply text-navy-900; }
         }
-        .glass-card {
-            background: rgba(255, 255, 255, 0.98);
-            border: 1px solid rgba(226, 232, 240, 0.8);
-            box-shadow: 0 4px 20px -2px rgba(16, 42, 67, 0.06);
-        }
-        .tab-active {
-            background-color: #102a43;
-            color: #ffffff;
-            border-bottom: 3px solid #f59e0b;
-        }
-        .option-btn {
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .option-btn:hover:not(:disabled) {
-            transform: translateX(4px);
-            border-color: #334e68;
-            background-color: #f8fafc;
-        }
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #94a3b8;
-            border-radius: 3px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #64748b;
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #c7cfdd; border-radius: 8px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9da9bf; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
         }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-    <!-- Top Navigation Bar -->
-    <header class="bg-navy-900 text-white shadow-lg sticky top-0 z-50 border-b-2 border-gold-500">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <!-- Logo & Brand -->
-                <div class="flex items-center space-x-3 cursor-pointer" onclick="switchView('dashboard')">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-950 font-bold text-xl shadow-md">
-                        <i class="fa-solid fa-graduation-cap"></i>
-                    </div>
-                    <div>
-                        <span class="font-heading font-bold text-lg sm:text-xl tracking-wide text-white">ติวเตอร์สอบ ก.พ.</span>
-                        <span class="hidden sm:inline-block ml-2 px-2 py-0.5 text-xs font-semibold bg-gold-500/20 text-gold-300 border border-gold-500/40 rounded-full">ภาค ก. ครบวงจร</span>
-                    </div>
-                </div>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] btn btn-primary">ข้ามไปเนื้อหา</a>
 
-                <!-- Degree Level Selector -->
-                <div class="flex items-center space-x-2 sm:space-x-4">
-                    <div class="flex items-center bg-navy-800 rounded-lg p-1 border border-navy-700">
-                        <span class="text-xs text-navy-300 px-2 hidden md:inline">ระดับวุฒิ:</span>
-                        <button id="btn-deg-bachelor" onclick="setDegree('bachelor')" class="px-2.5 py-1 text-xs font-heading font-medium rounded-md bg-gold-500 text-navy-950 transition">ป.ตรี / ปวส.</button>
-                        <button id="btn-deg-master" onclick="setDegree('master')" class="px-2.5 py-1 text-xs font-heading font-medium rounded-md text-navy-200 hover:text-white transition">ป.โท</button>
-                    </div>
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-40 bg-paper/90 backdrop-blur border-b border-line">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center gap-x-4 gap-y-2 py-3">
+            <!-- Brand -->
+            <button type="button" class="flex items-center gap-3 shrink-0 rounded-xl" onclick="switchView('dashboard')" aria-label="ติวรอด ก.พ. กลับหน้าภาพรวม">
+                <span class="w-10 h-10 rounded-xl bg-navy-900 text-gold-300 flex items-center justify-center font-heading font-bold text-sm tracking-tight" aria-hidden="true">ก.พ.</span>
+                <span class="text-left leading-tight">
+                    <span class="block font-heading font-bold text-lg text-navy-900">ติวรอด ก.พ.</span>
+                    <span class="hidden sm:block text-xs text-navy-500">ติวสอบภาค ก. ครบ 3 วิชา</span>
+                </span>
+            </button>
+
+            <!-- Desktop / tablet nav -->
+            <nav aria-label="เมนูหลัก" class="hidden md:flex order-3 lg:order-none w-full lg:w-auto lg:flex-1 lg:justify-center gap-1 overflow-x-auto -mx-1 px-1">
+                <button type="button" data-nav="dashboard" onclick="switchView('dashboard')" class="nav-link" aria-current="page">
+                    <i class="fa-solid fa-chart-simple" aria-hidden="true"></i><span>ภาพรวม</span>
+                </button>
+                <button type="button" data-nav="tutor" onclick="switchView('tutor')" class="nav-link">
+                    <i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i><span>ติวทีละข้อ</span>
+                </button>
+                <button type="button" data-nav="mock" onclick="switchView('mock')" class="nav-link">
+                    <i class="fa-solid fa-stopwatch" aria-hidden="true"></i><span>สอบจำลอง</span>
+                </button>
+                <button type="button" data-nav="cheatsheet" onclick="switchView('cheatsheet')" class="nav-link">
+                    <i class="fa-solid fa-book-open" aria-hidden="true"></i><span>สรุปสูตร & กฎหมาย</span>
+                </button>
+                <button type="button" data-nav="bookmarks" onclick="switchView('bookmarks')" class="nav-link">
+                    <i class="fa-solid fa-bookmark" aria-hidden="true"></i><span>ข้อที่บันทึก</span>
+                    <span id="bookmark-count" data-bookmark-count class="min-w-[1.5rem] h-6 px-1.5 rounded-full bg-gold-100 text-gold-800 text-xs font-bold inline-flex items-center justify-center">0</span>
+                </button>
+            </nav>
+
+            <!-- Degree selector -->
+            <div class="ml-auto flex items-center gap-2">
+                <span class="hidden sm:inline text-sm text-navy-500">วุฒิ</span>
+                <div class="seg" role="group" aria-label="ระดับวุฒิที่ใช้คิดเกณฑ์ผ่าน">
+                    <button type="button" id="btn-deg-bachelor" onclick="setDegree('bachelor')" class="seg-btn" aria-pressed="true">ป.ตรี / ปวส.</button>
+                    <button type="button" id="btn-deg-master" onclick="setDegree('master')" class="seg-btn" aria-pressed="false">ป.โท</button>
                 </div>
             </div>
         </div>
-
-        <!-- Secondary Navigation Tabs -->
-        <nav class="bg-navy-800 border-t border-navy-700 overflow-x-auto">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex space-x-1 sm:space-x-2">
-                <button onclick="switchView('dashboard')" id="nav-dashboard" class="nav-item flex items-center space-x-2 px-4 py-3 text-sm font-heading font-medium whitespace-nowrap text-white border-b-2 border-gold-500 bg-navy-900/50">
-                    <i class="fa-solid fa-chart-pie text-gold-400"></i>
-                    <span>ภาพรวม & สถิติ</span>
-                </button>
-                <button onclick="switchView('tutor')" id="nav-tutor" class="nav-item flex items-center space-x-2 px-4 py-3 text-sm font-heading font-medium whitespace-nowrap text-navy-200 hover:text-white hover:bg-navy-700/50 transition">
-                    <i class="fa-solid fa-chalkboard-user text-gold-400"></i>
-                    <span>โหมดติวทีละข้อ</span>
-                </button>
-                <button onclick="switchView('mock')" id="nav-mock" class="nav-item flex items-center space-x-2 px-4 py-3 text-sm font-heading font-medium whitespace-nowrap text-navy-200 hover:text-white hover:bg-navy-700/50 transition">
-                    <i class="fa-solid fa-stopwatch text-gold-400"></i>
-                    <span>จำลองสนามสอบ</span>
-                </button>
-                <button onclick="switchView('cheatsheet')" id="nav-cheatsheet" class="nav-item flex items-center space-x-2 px-4 py-3 text-sm font-heading font-medium whitespace-nowrap text-navy-200 hover:text-white hover:bg-navy-700/50 transition">
-                    <i class="fa-solid fa-book-open text-gold-400"></i>
-                    <span>สรุปสูตรลัด & กฎหมาย</span>
-                </button>
-                <button onclick="switchView('bookmarks')" id="nav-bookmarks" class="nav-item flex items-center space-x-2 px-4 py-3 text-sm font-heading font-medium whitespace-nowrap text-navy-200 hover:text-white hover:bg-navy-700/50 transition">
-                    <i class="fa-solid fa-bookmark text-gold-400"></i>
-                    <span>ข้อที่บันทึกไว้ (<span id="bookmark-count">0</span>)</span>
-                </button>
-            </div>
-        </nav>
     </header>
 
-    <!-- Custom Toast Notification -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+    <!-- Mobile bottom tab bar -->
+    <nav aria-label="เมนูหลัก" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-line flex" style="padding-bottom: env(safe-area-inset-bottom)">
+        <button type="button" data-nav="dashboard" onclick="switchView('dashboard')" class="tab-link" aria-current="page">
+            <i class="fa-solid fa-chart-simple" aria-hidden="true"></i><span>ภาพรวม</span>
+        </button>
+        <button type="button" data-nav="tutor" onclick="switchView('tutor')" class="tab-link">
+            <i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i><span>ติว</span>
+        </button>
+        <button type="button" data-nav="mock" onclick="switchView('mock')" class="tab-link">
+            <i class="fa-solid fa-stopwatch" aria-hidden="true"></i><span>สอบจำลอง</span>
+        </button>
+        <button type="button" data-nav="cheatsheet" onclick="switchView('cheatsheet')" class="tab-link">
+            <i class="fa-solid fa-book-open" aria-hidden="true"></i><span>สรุปสูตร</span>
+        </button>
+        <button type="button" data-nav="bookmarks" onclick="switchView('bookmarks')" class="tab-link relative">
+            <i class="fa-solid fa-bookmark" aria-hidden="true"></i><span>บันทึก</span>
+            <span data-bookmark-count class="absolute top-1.5 left-1/2 ml-2 min-w-[1.25rem] h-5 px-1 rounded-full bg-gold-400 text-navy-950 text-[11px] font-bold inline-flex items-center justify-center">0</span>
+        </button>
+    </nav>
+
+    <!-- Toast -->
+    <div id="toast-container" class="fixed bottom-24 md:bottom-6 right-4 left-4 sm:left-auto z-50 flex flex-col items-end gap-2 pointer-events-none" aria-live="polite"></div>
 
     <!-- Main Content Area -->
-    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <main id="main" class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 pb-28 md:pb-10">
 
         <!-- ==================== VIEW 1: DASHBOARD ==================== -->
         <section id="view-dashboard" class="space-y-6">
-            <!-- Hero Banner -->
-            <div class="bg-gradient-to-r from-navy-900 via-navy-800 to-navy-900 rounded-2xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden border border-navy-700">
-                <div class="absolute right-0 top-0 opacity-10 text-9xl transform translate-x-6 -translate-y-4 pointer-events-none">
-                    <i class="fa-solid fa-landmark"></i>
-                </div>
-                <div class="relative z-10 max-w-3xl">
-                    <div class="inline-flex items-center space-x-2 bg-gold-500/20 border border-gold-400/30 rounded-full px-3 py-1 text-gold-300 text-xs font-medium mb-3">
-                        <i class="fa-solid fa-sparkles"></i>
-                        <span>หลักสูตรปรับปรุงล่าสุด (เกณฑ์ผ่านครบทั้ง 3 วิชา)</span>
-                    </div>
-                    <h1 class="text-2xl sm:text-3xl font-bold font-heading mb-2">พร้อมพิชิตสนามสอบ ก.พ. ภาค ก. แล้วหรือยัง?</h1>
-                    <p class="text-navy-200 text-sm sm:text-base mb-6 leading-relaxed">
-                        ฝึกทำข้อสอบแยกตามหัวข้อย่อยพร้อมคำอธิบายละเอียดจากติวเตอร์ หรือทดสอบความพร้อมในโหมดจำลองสนามสอบจับเวลาจริง เพื่อประเมินโอกาสสอบผ่านตามเกณฑ์สำนักงาน ก.พ.
-                    </p>
-                    <div class="flex flex-wrap gap-3">
-                        <button onclick="switchView('tutor')" class="px-5 py-2.5 bg-gold-500 hover:bg-gold-400 text-navy-950 font-heading font-semibold rounded-xl shadow-md transition flex items-center space-x-2">
-                            <i class="fa-solid fa-play"></i>
-                            <span>เริ่มติวและฝึกทำข้อสอบ</span>
-                        </button>
-                        <button onclick="switchView('mock')" class="px-5 py-2.5 bg-navy-700 hover:bg-navy-600 text-white border border-navy-500 font-heading font-medium rounded-xl transition flex items-center space-x-2">
-                            <i class="fa-solid fa-clock"></i>
-                            <span>ลองสอบเสมือนจริง</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- User Progress Stats Cards -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="glass-card rounded-2xl p-5 border-l-4 border-navy-800">
-                    <div class="flex justify-between items-start">
-                        <div>
-                            <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">ทำข้อสอบไปแล้ว</p>
-                            <h3 class="text-2xl font-bold font-heading text-navy-900 mt-1"><span id="stat-total-answered">0</span> <span class="text-sm font-normal text-slate-500">ข้อ</span></h3>
-                        </div>
-                        <div class="w-10 h-10 rounded-xl bg-navy-50 text-navy-700 flex items-center justify-center text-lg">
-                            <i class="fa-solid fa-list-check"></i>
-                        </div>
-                    </div>
-                    <p class="text-xs text-slate-500 mt-3">จากคลังข้อสอบทั้งหมด <span id="stat-bank-size" class="font-semibold text-navy-700">0</span> ข้อ</p>
-                </div>
-
-                <div class="glass-card rounded-2xl p-5 border-l-4 border-emerald-500">
-                    <div class="flex justify-between items-start">
-                        <div>
-                            <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">ความแม่นยำเฉลี่ย</p>
-                            <h3 class="text-2xl font-bold font-heading text-emerald-600 mt-1"><span id="stat-accuracy">0</span>%</h3>
-                        </div>
-                        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg">
-                            <i class="fa-solid fa-bullseye"></i>
-                        </div>
-                    </div>
-                    <p class="text-xs text-slate-500 mt-3">ตอบถูก <span id="stat-total-correct" class="font-semibold text-emerald-600">0</span> ข้อ</p>
-                </div>
-
-                <div class="glass-card rounded-2xl p-5 border-l-4 border-gold-500">
-                    <div class="flex justify-between items-start">
-                        <div>
-                            <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">ผลสอบจำลองล่าสุด</p>
-                            <h3 id="stat-last-mock" class="text-xl font-bold font-heading text-navy-900 mt-1">ยังไม่เคยสอบ</h3>
-                        </div>
-                        <div class="w-10 h-10 rounded-xl bg-gold-50 text-gold-600 flex items-center justify-center text-lg">
-                            <i class="fa-solid fa-award"></i>
-                        </div>
-                    </div>
-                    <p class="text-xs text-slate-500 mt-3">เกณฑ์ปัจจุบัน: <span id="stat-degree-label" class="font-semibold text-navy-800">ป.ตรี / ปวส.</span></p>
-                </div>
-
-                <div class="glass-card rounded-2xl p-5 border-l-4 border-indigo-500">
-                    <div class="flex justify-between items-start">
-                        <div>
-                            <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">ข้อที่บันทึกทบทวน</p>
-                            <h3 class="text-2xl font-bold font-heading text-indigo-600 mt-1"><span id="stat-bookmarks">0</span> <span class="text-sm font-normal text-slate-500">ข้อ</span></h3>
-                        </div>
-                        <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg">
-                            <i class="fa-solid fa-bookmark"></i>
-                        </div>
-                    </div>
-                    <button onclick="switchView('bookmarks')" class="text-xs text-indigo-600 hover:underline mt-3 font-medium inline-flex items-center">
-                        เปิดดูข้อที่บันทึกไว้ <i class="fa-solid fa-arrow-right ml-1"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Passing Criteria & Subject Breakdown -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <!-- Subject Cards (2 Columns wide on lg) -->
-                <div class="lg:col-span-2 space-y-4">
-                    <div class="flex justify-between items-center">
-                        <h2 class="text-lg font-bold font-heading text-navy-900 flex items-center gap-2">
-                            <i class="fa-solid fa-layer-group text-gold-600"></i>
-                            <span>โครงสร้างวิชาสอบและเกณฑ์การผ่าน (<span id="criteria-degree-text">ระดับ ป.ตรี / ปวส.</span>)</span>
-                        </h2>
-                        <button onclick="resetProgressModal()" class="text-xs text-rose-600 hover:text-rose-700 font-medium">
-                            <i class="fa-solid fa-rotate-left mr-1"></i>รีเซ็ตสถิติ
-                        </button>
-                    </div>
-
-                    <!-- Subject 1 -->
-                    <div class="glass-card rounded-2xl p-5 hover:shadow-md transition">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
-                            <div class="flex items-center space-x-3">
-                                <div class="w-11 h-11 rounded-xl bg-blue-900 text-white flex items-center justify-center font-bold text-lg shadow-sm">1</div>
-                                <div>
-                                    <h3 class="font-heading font-bold text-navy-900 text-base">วิชาความสามารถในการคิดวิเคราะห์</h3>
-                                    <p class="text-xs text-slate-500">คะแนนเต็ม 100 คะแนน (คณิตศาสตร์ + ภาษาไทย)</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <span id="pass-badge-1" class="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-900 border border-blue-200">
-                                    เกณฑ์ผ่าน: 60% (60 คะแนน)
-                                </span>
-                                <button onclick="startCategoryTutor('analytical')" class="px-3 py-1.5 bg-navy-800 hover:bg-navy-700 text-white text-xs font-medium rounded-lg transition">
-                                    ฝึกวิชานี้
-                                </button>
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap gap-1.5 mt-2">
-                            <span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-xs">อนุกรม</span>
-                            <span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-xs">เงื่อนไขสัญลักษณ์</span>
-                            <span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-xs">เงื่อนไขภาษา</span>
-                            <span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-xs">คณิตศาสตร์ทั่วไป/สมการ</span>
-                            <span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-xs">ตารางข้อมูล</span>
-                            <span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-xs">อุปมาอุปไมย</span>
-                            <span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-xs">ตรรกศาสตร์</span>
-                            <span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-xs">ภาษาไทย (เรียงประโยค/จับใจความ)</span>
-                        </div>
-                        <div class="mt-4">
-                            <div class="flex justify-between text-xs mb-1">
-                                <span class="text-slate-500">ความแม่นยำของคุณในวิชานี้</span>
-                                <span id="acc-text-analytical" class="font-bold text-navy-800">0% (0/0 ข้อ)</span>
-                            </div>
-                            <div class="w-full bg-slate-200 rounded-full h-2">
-                                <div id="acc-bar-analytical" class="bg-blue-700 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Subject 2 -->
-                    <div class="glass-card rounded-2xl p-5 hover:shadow-md transition">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
-                            <div class="flex items-center space-x-3">
-                                <div class="w-11 h-11 rounded-xl bg-amber-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">2</div>
-                                <div>
-                                    <h3 class="font-heading font-bold text-navy-900 text-base">วิชาภาษาอังกฤษ (English)</h3>
-                                    <p class="text-xs text-slate-500">คะแนนเต็ม 50 คะแนน (25 ข้อ)</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <span id="pass-badge-2" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-200">
-                                    เกณฑ์ผ่าน: 50% (25 คะแนน)
-                                </span>
-                                <button onclick="startCategoryTutor('english')" class="px-3 py-1.5 bg-navy-800 hover:bg-navy-700 text-white text-xs font-medium rounded-lg transition">
-                                    ฝึกวิชานี้
-                                </button>
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap gap-1.5 mt-2">
-                            <span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-xs">Conversation (บทสนทนา)</span>
-                            <span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-xs">Grammar & Structure</span>
-                            <span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-xs">Vocabulary (คำศัพท์)</span>
-                            <span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-xs">Reading Comprehension</span>
-                        </div>
-                        <div class="mt-4">
-                            <div class="flex justify-between text-xs mb-1">
-                                <span class="text-slate-500">ความแม่นยำของคุณในวิชานี้</span>
-                                <span id="acc-text-english" class="font-bold text-navy-800">0% (0/0 ข้อ)</span>
-                            </div>
-                            <div class="w-full bg-slate-200 rounded-full h-2">
-                                <div id="acc-bar-english" class="bg-amber-500 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Subject 3 -->
-                    <div class="glass-card rounded-2xl p-5 hover:shadow-md transition">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
-                            <div class="flex items-center space-x-3">
-                                <div class="w-11 h-11 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-bold text-lg shadow-sm">3</div>
-                                <div>
-                                    <h3 class="font-heading font-bold text-navy-900 text-base">วิชาความรู้และลักษณะการเป็นข้าราชการที่ดี</h3>
-                                    <p class="text-xs text-slate-500">คะแนนเต็ม 50 คะแนน (กฎหมาย 6 ฉบับ)</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <span id="pass-badge-3" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-200">
-                                    เกณฑ์ผ่าน: 60% (30 คะแนน)
-                                </span>
-                                <button onclick="startCategoryTutor('law')" class="px-3 py-1.5 bg-navy-800 hover:bg-navy-700 text-white text-xs font-medium rounded-lg transition">
-                                    ฝึกวิชานี้
-                                </button>
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap gap-1.5 mt-2">
-                            <span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-xs">พ.ร.บ. ระเบียบบริหารราชการแผ่นดิน</span>
-                            <span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-xs">พ.ร.ฎ. บ้านเมืองที่ดี</span>
-                            <span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-xs">พ.ร.บ. วิธีปฏิบัติราชการทางปกครอง</span>
-                            <span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-xs">พ.ร.บ. ความรับผิดทางละเมิด</span>
-                            <span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-xs">พ.ร.บ. มาตรฐานทางจริยธรรม</span>
-                            <span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-xs">ป.อาญา (ความผิดต่อตำแหน่งหน้าที่)</span>
-                        </div>
-                        <div class="mt-4">
-                            <div class="flex justify-between text-xs mb-1">
-                                <span class="text-slate-500">ความแม่นยำของคุณในวิชานี้</span>
-                                <span id="acc-text-law" class="font-bold text-navy-800">0% (0/0 ข้อ)</span>
-                            </div>
-                            <div class="w-full bg-slate-200 rounded-full h-2">
-                                <div id="acc-bar-law" class="bg-emerald-600 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Column: Chart & Important Rules -->
-                <div class="space-y-6">
-                    <div class="glass-card rounded-2xl p-5">
-                        <h3 class="font-heading font-bold text-navy-900 text-base mb-4 flex items-center gap-2">
-                            <i class="fa-solid fa-chart-radar text-gold-600"></i>
-                            <span>วิเคราะห์จุดแข็ง-จุดอ่อนรายวิชา</span>
-                        </h3>
-                        <div class="relative h-64 w-full flex items-center justify-center">
-                            <canvas id="dashboardChart"></canvas>
-                        </div>
-                        <p class="text-xs text-slate-500 text-center mt-2">
-                            *เส้นประสีแดงแสดงเกณฑ์ขั้นต่ำที่ต้องทำให้ได้ในแต่ละวิชา
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+                <!-- Hero -->
+                <div class="lg:col-span-7 relative overflow-hidden rounded-3xl bg-navy-900 text-white p-6 sm:p-8 flex flex-col justify-between min-h-[260px]">
+                    <div aria-hidden="true" class="absolute -right-16 -top-16 w-64 h-64 rounded-full border-[28px] border-gold-400/15"></div>
+                    <div aria-hidden="true" class="absolute right-10 bottom-[-40px] w-28 h-28 rounded-full bg-gold-400/10"></div>
+                    <div class="relative">
+                        <p class="inline-flex items-center gap-2 text-sm font-medium text-gold-300">
+                            <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                            ต้องผ่านเกณฑ์ครบทั้ง 3 วิชาในครั้งเดียว
+                        </p>
+                        <h1 class="mt-3 text-[1.75rem] sm:text-4xl font-bold tracking-tight text-balance">พร้อมพิชิตสนามสอบ<br class="hidden sm:block"> ก.พ. ภาค ก. แล้วหรือยัง?</h1>
+                        <p class="mt-3 text-navy-200 max-w-xl text-[15px]">
+                            ฝึกแยกหัวข้อพร้อมเฉลยละเอียด หรือจับเวลาสอบจำลองเพื่อดูว่าผ่านเกณฑ์ ก.พ. แล้วหรือยัง
                         </p>
                     </div>
+                    <div class="relative mt-6 flex flex-wrap gap-3">
+                        <button type="button" onclick="switchView('tutor')" class="btn btn-accent px-5">
+                            <i class="fa-solid fa-play" aria-hidden="true"></i><span>เริ่มติวทีละข้อ</span>
+                        </button>
+                        <button type="button" onclick="switchView('mock')" class="btn btn-ghost-dark px-5">
+                            <i class="fa-solid fa-stopwatch" aria-hidden="true"></i><span>ลองสอบจำลอง</span>
+                        </button>
+                    </div>
+                </div>
 
-                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5">
-                        <h4 class="font-heading font-bold text-amber-900 text-sm flex items-center gap-2 mb-2">
-                            <i class="fa-solid fa-triangle-exclamation text-amber-600"></i>
-                            <span>กฎเหล็กของสนามสอบ ก.พ.</span>
+                <!-- Stats -->
+                <div class="lg:col-span-5 card rounded-3xl grid grid-cols-2">
+                    <div class="p-5 sm:p-6 border-b border-r border-line">
+                        <p class="eyebrow flex items-center gap-2"><i class="fa-solid fa-list-check text-navy-400" aria-hidden="true"></i>ทำไปแล้ว</p>
+                        <p class="mt-2 font-heading font-bold text-3xl text-navy-900 tabular-nums"><span id="stat-total-answered">0</span> <span class="text-base font-medium text-navy-500">ข้อ</span></p>
+                        <p class="mt-1 text-sm text-navy-500">จากคลัง <span id="stat-bank-size" class="font-semibold text-navy-700 tabular-nums">0</span> ข้อ</p>
+                    </div>
+                    <div class="p-5 sm:p-6 border-b border-line">
+                        <p class="eyebrow flex items-center gap-2"><i class="fa-solid fa-bullseye text-emerald-600" aria-hidden="true"></i>ความแม่นยำ</p>
+                        <p class="mt-2 font-heading font-bold text-3xl text-emerald-700 tabular-nums"><span id="stat-accuracy">0</span>%</p>
+                        <p class="mt-1 text-sm text-navy-500">ตอบถูก <span id="stat-total-correct" class="font-semibold text-emerald-700 tabular-nums">0</span> ข้อ</p>
+                    </div>
+                    <div class="p-5 sm:p-6 border-r border-line">
+                        <p class="eyebrow flex items-center gap-2"><i class="fa-solid fa-award text-gold-600" aria-hidden="true"></i>สอบจำลองล่าสุด</p>
+                        <p id="stat-last-mock" class="mt-2 font-heading font-semibold text-base text-navy-900">ยังไม่เคยสอบ</p>
+                        <p class="mt-1 text-sm text-navy-500">เกณฑ์ <span id="stat-degree-label" class="font-semibold text-navy-700">ป.ตรี / ปวส.</span></p>
+                    </div>
+                    <div class="p-5 sm:p-6">
+                        <p class="eyebrow flex items-center gap-2"><i class="fa-solid fa-bookmark text-indigo-600" aria-hidden="true"></i>บันทึกทบทวน</p>
+                        <p class="mt-2 font-heading font-bold text-3xl text-navy-900 tabular-nums"><span id="stat-bookmarks">0</span> <span class="text-base font-medium text-navy-500">ข้อ</span></p>
+                        <button type="button" onclick="switchView('bookmarks')" class="mt-1 text-sm font-semibold text-indigo-700 hover:underline inline-flex items-center gap-1 min-h-[28px]">
+                            เปิดดู <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+                <!-- Subjects -->
+                <div class="lg:col-span-8 card rounded-3xl">
+                    <div class="flex flex-wrap items-start justify-between gap-3 p-5 sm:p-6 border-b border-line">
+                        <div>
+                            <h2 class="text-xl font-bold text-navy-900">วิชาสอบและเกณฑ์ผ่าน</h2>
+                            <p class="text-sm text-navy-500 mt-0.5"><span id="criteria-degree-text">ระดับ ป.ตรี / ปวส.</span> · เส้นสีแดงบนแถบคือเกณฑ์ขั้นต่ำ</p>
+                        </div>
+                        <button type="button" onclick="resetProgressModal()" class="text-sm font-medium text-rose-700 hover:bg-rose-50 rounded-lg px-2.5 min-h-[36px] inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>รีเซ็ตสถิติ
+                        </button>
+                    </div>
+
+                    <ol class="divide-y divide-line">
+                        <!-- Subject 1 -->
+                        <li class="p-5 sm:p-6">
+                            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                                <div class="flex items-start gap-3.5">
+                                    <span class="w-10 h-10 shrink-0 rounded-xl bg-blue-50 text-blue-800 flex items-center justify-center font-heading font-bold" aria-hidden="true">1</span>
+                                    <div>
+                                        <h3 class="font-bold text-navy-900 text-base sm:text-lg">ความสามารถในการคิดวิเคราะห์</h3>
+                                        <p class="text-sm text-navy-500">100 คะแนน · คณิตศาสตร์ + ภาษาไทย</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2 sm:shrink-0 pl-[3.375rem] sm:pl-0">
+                                    <span id="pass-badge-1" class="chip bg-blue-50 text-blue-800">เกณฑ์ผ่าน: 60% (60 คะแนน)</span>
+                                    <button type="button" onclick="startCategoryTutor('analytical')" class="btn btn-outline min-h-[36px] px-3">ฝึกวิชานี้</button>
+                                </div>
+                            </div>
+                            <div class="mt-4 sm:pl-[3.375rem]">
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span class="text-navy-500">ความแม่นยำของคุณ</span>
+                                    <span id="acc-text-analytical" class="font-semibold text-navy-800 tabular-nums">0% (0/0 ข้อ)</span>
+                                </div>
+                                <div class="meter">
+                                    <div id="acc-bar-analytical" class="bg-blue-700 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                                    <span id="acc-req-analytical" class="meter-req" style="left: 60%" aria-hidden="true"></span>
+                                </div>
+                                <div class="flex flex-wrap gap-1.5 mt-4">
+                                    <span class="chip">อนุกรม</span>
+                                    <span class="chip">เงื่อนไขสัญลักษณ์</span>
+                                    <span class="chip">เงื่อนไขภาษา</span>
+                                    <span class="chip">คณิตศาสตร์ทั่วไป/สมการ</span>
+                                    <span class="chip">ตารางข้อมูล</span>
+                                    <span class="chip">อุปมาอุปไมย</span>
+                                    <span class="chip">ตรรกศาสตร์</span>
+                                    <span class="chip">ภาษาไทย (เรียงประโยค/จับใจความ)</span>
+                                </div>
+                            </div>
+                        </li>
+
+                        <!-- Subject 2 -->
+                        <li class="p-5 sm:p-6">
+                            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                                <div class="flex items-start gap-3.5">
+                                    <span class="w-10 h-10 shrink-0 rounded-xl bg-amber-50 text-amber-800 flex items-center justify-center font-heading font-bold" aria-hidden="true">2</span>
+                                    <div>
+                                        <h3 class="font-bold text-navy-900 text-base sm:text-lg">ภาษาอังกฤษ</h3>
+                                        <p class="text-sm text-navy-500">50 คะแนน · 25 ข้อ</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2 sm:shrink-0 pl-[3.375rem] sm:pl-0">
+                                    <span id="pass-badge-2" class="chip bg-amber-50 text-amber-800">เกณฑ์ผ่าน: 50% (25 คะแนน)</span>
+                                    <button type="button" onclick="startCategoryTutor('english')" class="btn btn-outline min-h-[36px] px-3">ฝึกวิชานี้</button>
+                                </div>
+                            </div>
+                            <div class="mt-4 sm:pl-[3.375rem]">
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span class="text-navy-500">ความแม่นยำของคุณ</span>
+                                    <span id="acc-text-english" class="font-semibold text-navy-800 tabular-nums">0% (0/0 ข้อ)</span>
+                                </div>
+                                <div class="meter">
+                                    <div id="acc-bar-english" class="bg-amber-500 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                                    <span class="meter-req" style="left: 50%" aria-hidden="true"></span>
+                                </div>
+                                <div class="flex flex-wrap gap-1.5 mt-4">
+                                    <span class="chip">Conversation (บทสนทนา)</span>
+                                    <span class="chip">Grammar & Structure</span>
+                                    <span class="chip">Vocabulary (คำศัพท์)</span>
+                                    <span class="chip">Reading Comprehension</span>
+                                </div>
+                            </div>
+                        </li>
+
+                        <!-- Subject 3 -->
+                        <li class="p-5 sm:p-6">
+                            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                                <div class="flex items-start gap-3.5">
+                                    <span class="w-10 h-10 shrink-0 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center font-heading font-bold" aria-hidden="true">3</span>
+                                    <div>
+                                        <h3 class="font-bold text-navy-900 text-base sm:text-lg">ความรู้และลักษณะการเป็นข้าราชการที่ดี</h3>
+                                        <p class="text-sm text-navy-500">50 คะแนน · กฎหมาย 6 ฉบับ</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2 sm:shrink-0 pl-[3.375rem] sm:pl-0">
+                                    <span id="pass-badge-3" class="chip bg-emerald-50 text-emerald-800">เกณฑ์ผ่าน: 60% (30 คะแนน)</span>
+                                    <button type="button" onclick="startCategoryTutor('law')" class="btn btn-outline min-h-[36px] px-3">ฝึกวิชานี้</button>
+                                </div>
+                            </div>
+                            <div class="mt-4 sm:pl-[3.375rem]">
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span class="text-navy-500">ความแม่นยำของคุณ</span>
+                                    <span id="acc-text-law" class="font-semibold text-navy-800 tabular-nums">0% (0/0 ข้อ)</span>
+                                </div>
+                                <div class="meter">
+                                    <div id="acc-bar-law" class="bg-emerald-600 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                                    <span class="meter-req" style="left: 60%" aria-hidden="true"></span>
+                                </div>
+                                <div class="flex flex-wrap gap-1.5 mt-4">
+                                    <span class="chip">พ.ร.บ. ระเบียบบริหารราชการแผ่นดิน</span>
+                                    <span class="chip">พ.ร.ฎ. บ้านเมืองที่ดี</span>
+                                    <span class="chip">พ.ร.บ. วิธีปฏิบัติราชการทางปกครอง</span>
+                                    <span class="chip">พ.ร.บ. ความรับผิดทางละเมิด</span>
+                                    <span class="chip">พ.ร.บ. มาตรฐานทางจริยธรรม</span>
+                                    <span class="chip">ป.อาญา (ความผิดต่อตำแหน่งหน้าที่)</span>
+                                </div>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- Right column -->
+                <div class="lg:col-span-4 space-y-4 sm:space-y-6">
+                    <div class="card rounded-3xl p-5 sm:p-6">
+                        <h3 class="font-bold text-navy-900 text-lg">จุดแข็ง-จุดอ่อนรายวิชา</h3>
+                        <p class="text-sm text-navy-500 mt-0.5">เส้นประสีแดงคือเกณฑ์ขั้นต่ำแต่ละวิชา</p>
+                        <div class="relative h-64 w-full mt-3">
+                            <canvas id="dashboardChart" aria-label="กราฟเรดาร์ความแม่นยำ 3 วิชาเทียบเกณฑ์ผ่าน" role="img"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="rounded-3xl p-5 sm:p-6 bg-gold-50 border border-gold-200">
+                        <h4 class="font-bold text-gold-800 flex items-center gap-2">
+                            <i class="fa-solid fa-triangle-exclamation text-gold-600" aria-hidden="true"></i>
+                            กฎเหล็กของสนามสอบ ก.พ.
                         </h4>
-                        <ul class="text-xs text-amber-950 space-y-2 leading-relaxed list-disc pl-4">
-                            <li><strong>ต้องผ่านครบทั้ง 3 วิชา</strong> ในการสอบครั้งเดียวกัน หากได้คะแนนรวมสูงแต่ตกวิชาใดวิชาหนึ่งแม้แต่ 1 คะแนน ถือว่า <strong>"ไม่ผ่าน"</strong></li>
-                            <li><strong>บริหารเวลาให้ดี:</strong> ข้อสอบจริงให้เวลา 3 ชั่วโมง (180 นาที) เฉลี่ยข้อละไม่เกิน 1.8 นาที</li>
-                            <li><strong>ใบรับรองไม่มีวันหมดอายุ:</strong> เมื่อสอบผ่านภาค ก. แล้ว สามารถใช้ยื่นสมัครสอบภาค ข. ของหน่วยงานราชการได้ตลอดชีวิต</li>
+                        <ul class="mt-3 text-sm text-navy-800 space-y-2.5 list-disc pl-5 marker:text-gold-500">
+                            <li><strong>ต้องผ่านครบทั้ง 3 วิชา</strong> ในการสอบครั้งเดียวกัน ตกวิชาเดียวถือว่า <strong>"ไม่ผ่าน"</strong> แม้คะแนนรวมจะสูง</li>
+                            <li><strong>บริหารเวลา:</strong> ข้อสอบจริง 3 ชั่วโมง (180 นาที) เฉลี่ยข้อละไม่เกิน 1.8 นาที</li>
+                            <li><strong>ไม่มีวันหมดอายุ:</strong> ผ่านภาค ก. แล้วใช้สมัครภาค ข. ได้ตลอดชีวิต</li>
                         </ul>
                     </div>
                 </div>
@@ -411,53 +436,53 @@
         </section>
 
         <!-- ==================== VIEW 2: TUTOR MODE ==================== -->
-        <section id="view-tutor" class="hidden space-y-6">
+        <section id="view-tutor" class="hidden space-y-5 max-w-4xl mx-auto">
+            <div>
+                <h2 class="text-2xl font-bold text-navy-900">ติวทีละข้อ</h2>
+                <p class="text-navy-500 text-[15px] mt-1">เลือกวิชาและหัวข้อ ตอบแล้วดูเฉลยพร้อมสูตรลัดได้ทันที</p>
+            </div>
+
             <!-- Filter Bar -->
-            <div class="glass-card rounded-2xl p-4 sm:p-5">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+            <div class="card rounded-2xl p-4 sm:p-5">
+                <div class="grid grid-cols-1 md:grid-cols-[1fr_1fr_auto] gap-4 items-end">
                     <div>
-                        <label class="block text-xs font-bold text-navy-800 uppercase mb-1.5">1. เลือกหมวดวิชาหลัก</label>
-                        <select id="tutor-category-select" onchange="onTutorCategoryChange()" class="w-full rounded-xl border-slate-300 bg-slate-50 border px-3.5 py-2.5 text-sm font-medium text-navy-900 focus:ring-2 focus:ring-navy-800 focus:outline-none">
-                            <option value="all">ทุกหมวดวิชา (คละทุกแนว)</option>
-                            <option value="analytical">หมวด 1: ความสามารถในการคิดวิเคราะห์</option>
-                            <option value="english">หมวด 2: ภาษาอังกฤษ</option>
-                            <option value="law">หมวด 3: ความรู้และลักษณะการเป็นข้าราชการที่ดี</option>
+                        <label for="tutor-category-select" class="label">วิชา</label>
+                        <select id="tutor-category-select" onchange="onTutorCategoryChange()" class="field">
+                            <option value="all">ทุกวิชา (คละทุกแนว)</option>
+                            <option value="analytical">วิชา 1: ความสามารถในการคิดวิเคราะห์</option>
+                            <option value="english">วิชา 2: ภาษาอังกฤษ</option>
+                            <option value="law">วิชา 3: ความรู้และลักษณะการเป็นข้าราชการที่ดี</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-navy-800 uppercase mb-1.5">2. เลือกหัวข้อย่อย (Sub-topic)</label>
-                        <select id="tutor-subtopic-select" onchange="filterTutorQuestions()" class="w-full rounded-xl border-slate-300 bg-slate-50 border px-3.5 py-2.5 text-sm font-medium text-navy-900 focus:ring-2 focus:ring-navy-800 focus:outline-none">
+                        <label for="tutor-subtopic-select" class="label">หัวข้อย่อย</label>
+                        <select id="tutor-subtopic-select" onchange="filterTutorQuestions()" class="field">
                             <option value="all">ทุกหัวข้อย่อย</option>
                         </select>
                     </div>
-                    <div class="flex items-center justify-between md:justify-end gap-2">
-                        <button onclick="shuffleTutorQuestions()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-navy-800 rounded-xl text-sm font-medium transition flex items-center gap-2">
-                            <i class="fa-solid fa-shuffle"></i>
-                            <span>สลับลำดับข้อ</span>
-                        </button>
-                        <div class="px-3.5 py-2.5 bg-navy-900 text-gold-400 rounded-xl text-sm font-bold font-heading">
-                            ข้อที่ <span id="tutor-q-index">1</span> / <span id="tutor-q-total">0</span>
-                        </div>
-                    </div>
+                    <button type="button" onclick="shuffleTutorQuestions()" class="btn btn-outline">
+                        <i class="fa-solid fa-shuffle" aria-hidden="true"></i><span>สลับลำดับข้อ</span>
+                    </button>
                 </div>
             </div>
 
             <!-- Question Card -->
-            <div id="tutor-question-container" class="glass-card rounded-2xl p-6 sm:p-8 shadow-md">
-                <!-- Question Header -->
-                <div class="flex flex-wrap justify-between items-center gap-2 pb-4 border-b border-slate-200 mb-6">
+            <article id="tutor-question-container" class="card rounded-3xl p-5 sm:p-8">
+                <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
                     <div class="flex flex-wrap items-center gap-2">
-                        <span id="tutor-badge-cat" class="px-3 py-1 rounded-lg text-xs font-bold bg-navy-900 text-white">หมวดวิชา</span>
-                        <span id="tutor-badge-sub" class="px-3 py-1 rounded-lg text-xs font-semibold bg-gold-100 text-gold-800 border border-gold-300">หัวข้อย่อย</span>
+                        <span class="font-heading font-bold text-navy-900 tabular-nums">ข้อ <span id="tutor-q-index">1</span><span class="text-navy-400 font-medium"> / <span id="tutor-q-total">0</span></span></span>
+                        <span class="w-1 h-1 rounded-full bg-navy-300" aria-hidden="true"></span>
+                        <span id="tutor-badge-cat" class="chip bg-navy-900 text-white">หมวดวิชา</span>
+                        <span id="tutor-badge-sub" class="chip bg-gold-50 text-gold-800 border border-gold-200">หัวข้อย่อย</span>
                     </div>
-                    <button id="tutor-bookmark-btn" onclick="toggleCurrentBookmark()" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-600 text-xs font-medium flex items-center gap-1.5 transition">
-                        <i class="fa-regular fa-bookmark"></i>
+                    <button type="button" id="tutor-bookmark-btn" onclick="toggleCurrentBookmark()" class="btn btn-outline min-h-[40px] px-3 text-sm">
+                        <i class="fa-regular fa-bookmark" aria-hidden="true"></i>
                         <span>บันทึกข้อนี้</span>
                     </button>
                 </div>
 
                 <!-- Passage / Context Box (if any) -->
-                <div id="tutor-passage-box" class="hidden mb-5 p-4 bg-slate-50 border-l-4 border-navy-600 rounded-r-xl text-sm sm:text-base text-slate-800 leading-relaxed whitespace-pre-line"></div>
+                <div id="tutor-passage-box" class="hidden mb-6 p-4 sm:p-5 bg-paper border border-line rounded-2xl text-[15px] sm:text-base text-navy-800 leading-relaxed whitespace-pre-line"></div>
 
                 <!-- Question Text -->
                 <h2 id="tutor-question-text" class="text-lg sm:text-xl font-semibold text-navy-950 leading-relaxed mb-6 whitespace-pre-line">
@@ -469,159 +494,166 @@
                     <!-- Options injected via JS -->
                 </div>
 
-                <!-- Tutor Explanation Box (Hidden until answered) -->
-                <div id="tutor-explanation-box" class="hidden mt-8 rounded-2xl overflow-hidden border border-navy-200 shadow-sm animate-fade-in">
+                <!-- Explanation (Hidden until answered) -->
+                <div id="tutor-explanation-box" class="hidden mt-8 rounded-2xl overflow-hidden border border-line animate-fade-in" aria-live="polite">
                     <div id="tutor-result-header" class="px-5 py-3 font-heading font-bold text-white flex items-center justify-between">
                         <span id="tutor-result-status"><i class="fa-solid fa-circle-check mr-2"></i>ถูกต้อง!</span>
-                        <span class="text-xs font-normal opacity-90">คำอธิบายจากติวเตอร์ส่วนตัว</span>
                     </div>
-                    <div class="p-5 bg-navy-50/70 space-y-4">
+                    <div class="p-5 sm:p-6 bg-white space-y-5">
                         <div>
-                            <h4 class="text-xs font-bold uppercase tracking-wider text-navy-700 mb-1">
-                                <i class="fa-solid fa-lightbulb text-gold-500 mr-1"></i> เฉลยละเอียดและวิธีคิด:
+                            <h4 class="text-sm font-bold text-navy-700 mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-lightbulb text-gold-500" aria-hidden="true"></i> เฉลยละเอียดและวิธีคิด
                             </h4>
-                            <p id="tutor-explanation-text" class="text-sm sm:text-base text-slate-800 leading-relaxed whitespace-pre-line"></p>
+                            <p id="tutor-explanation-text" class="text-[15px] sm:text-base text-navy-800 leading-relaxed whitespace-pre-line"></p>
                         </div>
-                        <div id="tutor-shortcut-box" class="p-3.5 bg-amber-50 border border-amber-200 rounded-xl">
-                            <h5 class="text-xs font-bold text-amber-800 mb-1 flex items-center gap-1.5">
-                                <i class="fa-solid fa-bolt text-amber-500"></i>
-                                <span>เทคนิคตัดช้อยส์ / สูตรลัดติวเตอร์:</span>
+                        <div id="tutor-shortcut-box" class="p-4 bg-gold-50 border border-gold-200 rounded-xl">
+                            <h5 class="text-sm font-bold text-gold-800 mb-1 flex items-center gap-2">
+                                <i class="fa-solid fa-bolt text-gold-500" aria-hidden="true"></i>
+                                เทคนิคตัดช้อยส์ / สูตรลัด
                             </h5>
-                            <p id="tutor-shortcut-text" class="text-xs sm:text-sm text-amber-950 leading-relaxed"></p>
+                            <p id="tutor-shortcut-text" class="text-sm sm:text-[15px] text-navy-800 leading-relaxed"></p>
                         </div>
-                        <button id="tutor-ai-btn" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-medium flex items-center gap-2 shadow">
-                            <i class="fa-solid fa-robot text-gold-400"></i>
+                        <button type="button" id="tutor-ai-btn" class="btn btn-primary">
+                            <i class="fa-solid fa-robot text-gold-300" aria-hidden="true"></i>
                             <span>ถาม AI เกี่ยวกับข้อนี้</span>
                         </button>
                     </div>
                 </div>
 
                 <!-- Bottom Navigation Controls -->
-                <div class="flex justify-between items-center mt-8 pt-5 border-t border-slate-200">
-                    <button id="btn-prev-q" onclick="prevTutorQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 font-medium text-sm flex items-center gap-2 disabled:opacity-40">
-                        <i class="fa-solid fa-chevron-left"></i>
+                <div class="flex justify-between items-center gap-3 mt-8 pt-5 border-t border-line">
+                    <button type="button" id="btn-prev-q" onclick="prevTutorQuestion()" class="btn btn-outline">
+                        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
                         <span>ข้อก่อนหน้า</span>
                     </button>
-                    <button id="btn-next-q" onclick="nextTutorQuestion()" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-medium text-sm flex items-center gap-2 shadow">
+                    <button type="button" id="btn-next-q" onclick="nextTutorQuestion()" class="btn btn-primary px-5">
                         <span>ข้อถัดไป</span>
-                        <i class="fa-solid fa-chevron-right"></i>
+                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
                     </button>
                 </div>
-            </div>
+            </article>
         </section>
 
         <!-- ==================== VIEW 3: MOCK EXAM MODE ==================== -->
         <section id="view-mock" class="hidden space-y-6">
-            <!-- Mock Exam Setup Screen -->
-            <div id="mock-setup-screen" class="glass-card rounded-2xl p-6 sm:p-10 max-w-3xl mx-auto text-center">
-                <div class="w-16 h-16 rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center text-3xl mx-auto mb-4 shadow-lg">
-                    <i class="fa-solid fa-file-signature"></i>
-                </div>
-                <h2 class="text-2xl font-bold font-heading text-navy-900 mb-2">สนามสอบจำลอง ก.พ. (ภาค ก.)</h2>
-                <p class="text-slate-600 text-sm sm:text-base mb-6 max-w-xl mx-auto">
-                    ระบบจะสุ่มข้อสอบคละทั้ง 3 หมวดวิชาตามสัดส่วนจริง พร้อมจับเวลาถอยหลัง และประเมินผล <strong>"สอบผ่าน / ไม่ผ่าน"</strong> ตามเกณฑ์มาตรฐานของสำนักงาน ก.พ.
-                </p>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left max-w-xl mx-auto mb-8">
-                    <div onclick="selectMockPreset(15, 20)" id="preset-15" class="preset-card cursor-pointer border-2 border-navy-800 bg-navy-50 rounded-xl p-4 transition">
-                        <div class="flex justify-between items-center mb-1">
-                            <span class="font-heading font-bold text-navy-900">ชุดทดสอบย่อย (Mini Mock)</span>
-                            <span class="px-2 py-0.5 bg-navy-800 text-white text-xs rounded">แนะนำ</span>
-                        </div>
-                        <p class="text-xs text-slate-600">จำนวน <strong>15 ข้อ</strong> (วิชาละ 5 ข้อ) • เวลา <strong>20 นาที</strong></p>
-                    </div>
-                    <div onclick="selectMockPreset(30, 45)" id="preset-30" class="preset-card cursor-pointer border-2 border-slate-200 hover:border-navy-400 bg-white rounded-xl p-4 transition">
-                        <div class="flex justify-between items-center mb-1">
-                            <span class="font-heading font-bold text-navy-900">ชุดมาตรฐาน (Full Mock)</span>
-                            <span class="px-2 py-0.5 bg-gold-100 text-gold-800 text-xs rounded font-semibold">เข้มข้น</span>
-                        </div>
-                        <p class="text-xs text-slate-600">จำนวน <strong>30 ข้อ</strong> (ตามสัดส่วนจริง) • เวลา <strong>45 นาที</strong></p>
+            <!-- Setup -->
+            <div id="mock-setup-screen" class="card rounded-3xl p-6 sm:p-10 max-w-3xl mx-auto">
+                <div class="flex items-start gap-4">
+                    <span class="w-12 h-12 shrink-0 rounded-2xl bg-navy-900 text-gold-300 flex items-center justify-center text-xl" aria-hidden="true">
+                        <i class="fa-solid fa-file-signature"></i>
+                    </span>
+                    <div>
+                        <h2 class="text-2xl font-bold text-navy-900">สนามสอบจำลอง ภาค ก.</h2>
+                        <p class="text-navy-600 text-[15px] mt-1">สุ่มข้อสอบคละ 3 วิชาตามสัดส่วนจริง จับเวลาถอยหลัง แล้วประเมิน <strong class="text-navy-900">ผ่าน / ไม่ผ่าน</strong> ตามเกณฑ์ ก.พ.</p>
                     </div>
                 </div>
 
-                <div class="bg-slate-50 rounded-xl p-4 max-w-xl mx-auto mb-8 text-left border border-slate-200 text-xs text-slate-700 space-y-1.5">
-                    <p class="font-bold text-navy-900"><i class="fa-solid fa-circle-info text-navy-700 mr-1"></i> เงื่อนไขการประเมินผล (<span id="mock-setup-degree">ระดับ ป.ตรี / ปวส.</span>):</p>
-                    <p>• หมวด 1 คิดวิเคราะห์: ต้องได้คะแนนไม่ต่ำกว่า <strong id="mock-req-1">60%</strong></p>
-                    <p>• หมวด 2 ภาษาอังกฤษ: ต้องได้คะแนนไม่ต่ำกว่า <strong id="mock-req-2">50%</strong></p>
-                    <p>• หมวด 3 ข้าราชการที่ดี: ต้องได้คะแนนไม่ต่ำกว่า <strong id="mock-req-3">60%</strong></p>
-                    <p class="text-rose-600 font-semibold pt-1">*ต้องผ่านเกณฑ์ครบทั้ง 3 หมวดจึงจะถือว่า "สอบผ่าน"</p>
+                <fieldset class="mt-8">
+                    <legend class="label">เลือกชุดข้อสอบ</legend>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button type="button" onclick="selectMockPreset(15, 20)" id="preset-15" class="choice-card" aria-pressed="true">
+                            <span class="flex justify-between items-center gap-2">
+                                <span class="font-heading font-bold text-navy-900">ชุดย่อย</span>
+                                <span class="chip bg-navy-900 text-white">แนะนำ</span>
+                            </span>
+                            <span class="block mt-2 text-sm text-navy-600"><strong class="text-navy-900">15 ข้อ</strong> (วิชาละ 5) · <strong class="text-navy-900">20 นาที</strong></span>
+                        </button>
+                        <button type="button" onclick="selectMockPreset(30, 45)" id="preset-30" class="choice-card" aria-pressed="false">
+                            <span class="flex justify-between items-center gap-2">
+                                <span class="font-heading font-bold text-navy-900">ชุดมาตรฐาน</span>
+                                <span class="chip bg-gold-100 text-gold-800">เข้มข้น</span>
+                            </span>
+                            <span class="block mt-2 text-sm text-navy-600"><strong class="text-navy-900">30 ข้อ</strong> (ตามสัดส่วนจริง) · <strong class="text-navy-900">45 นาที</strong></span>
+                        </button>
+                    </div>
+                </fieldset>
+
+                <div class="mt-6 rounded-2xl bg-paper border border-line p-4 sm:p-5 text-sm text-navy-700">
+                    <p class="font-semibold text-navy-900 flex items-center gap-2"><i class="fa-solid fa-circle-info text-navy-500" aria-hidden="true"></i>เกณฑ์ประเมิน (<span id="mock-setup-degree">ระดับ ป.ตรี / ปวส.</span>)</p>
+                    <dl class="mt-3 grid grid-cols-3 gap-2 text-center">
+                        <div class="rounded-xl bg-white border border-line py-3">
+                            <dt class="text-xs text-navy-500">คิดวิเคราะห์</dt>
+                            <dd class="font-heading font-bold text-lg text-navy-900"><span id="mock-req-1">60%</span></dd>
+                        </div>
+                        <div class="rounded-xl bg-white border border-line py-3">
+                            <dt class="text-xs text-navy-500">ภาษาอังกฤษ</dt>
+                            <dd class="font-heading font-bold text-lg text-navy-900"><span id="mock-req-2">50%</span></dd>
+                        </div>
+                        <div class="rounded-xl bg-white border border-line py-3">
+                            <dt class="text-xs text-navy-500">ข้าราชการที่ดี</dt>
+                            <dd class="font-heading font-bold text-lg text-navy-900"><span id="mock-req-3">60%</span></dd>
+                        </div>
+                    </dl>
+                    <p class="mt-3 text-rose-700 font-medium">ต้องผ่านครบทั้ง 3 วิชาจึงถือว่า "สอบผ่าน"</p>
                 </div>
 
-                <button onclick="startMockExam()" class="px-8 py-3.5 bg-gradient-to-r from-navy-900 to-navy-800 hover:from-navy-800 hover:to-navy-700 text-white font-heading font-bold rounded-xl shadow-lg text-base transition transform hover:-translate-y-0.5">
-                    <i class="fa-solid fa-play mr-2 text-gold-400"></i>เริ่มจับเวลาทำข้อสอบ
+                <button type="button" onclick="startMockExam()" class="btn btn-primary w-full sm:w-auto mt-8 px-8 min-h-[52px] text-base">
+                    <i class="fa-solid fa-play text-gold-300" aria-hidden="true"></i>เริ่มจับเวลาทำข้อสอบ
                 </button>
             </div>
 
-            <!-- Active Mock Exam Screen -->
-            <div id="mock-active-screen" class="hidden space-y-5">
-                <!-- Sticky Timer & Progress Bar -->
-                <div class="bg-navy-900 text-white rounded-2xl p-4 shadow-md flex flex-wrap justify-between items-center gap-4">
-                    <div class="flex items-center space-x-3">
-                        <div class="px-3 py-1.5 bg-navy-800 rounded-lg border border-navy-700">
+            <!-- Active -->
+            <div id="mock-active-screen" class="hidden space-y-4 max-w-4xl mx-auto">
+                <div class="sticky top-[4.25rem] md:top-[7.25rem] lg:top-[4.75rem] z-30 bg-navy-900 text-white rounded-2xl p-3 sm:p-4 shadow-lg flex flex-wrap justify-between items-center gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div>
                             <span class="text-xs text-navy-300 block">ทำไปแล้ว</span>
-                            <span class="font-heading font-bold text-base"><span id="mock-answered-count">0</span> / <span id="mock-total-count">15</span> ข้อ</span>
+                            <span class="font-heading font-bold tabular-nums"><span id="mock-answered-count">0</span> / <span id="mock-total-count">15</span> ข้อ</span>
                         </div>
-                        <div class="hidden sm:block text-xs text-navy-200">
-                            <span id="mock-current-cat-label" class="px-2.5 py-1 bg-gold-500/20 text-gold-300 rounded-md border border-gold-500/30">หมวดวิชา</span>
-                        </div>
+                        <span id="mock-current-cat-label" class="hidden sm:inline-flex chip bg-white/10 text-gold-200 truncate">หมวดวิชา</span>
                     </div>
-
-                    <div class="flex items-center space-x-4">
-                        <div class="flex items-center space-x-2 bg-rose-950/80 border border-rose-500/40 px-4 py-2 rounded-xl">
-                            <i class="fa-solid fa-hourglass-half text-rose-400 animate-pulse"></i>
-                            <span id="mock-timer-display" class="font-heading font-bold text-xl tracking-wider text-rose-200">20:00</span>
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <div class="flex items-center gap-2 bg-white/10 px-3 sm:px-4 min-h-[44px] rounded-xl" role="timer" aria-label="เวลาที่เหลือ">
+                            <i class="fa-solid fa-hourglass-half text-gold-300" aria-hidden="true"></i>
+                            <span id="mock-timer-display" class="font-heading font-bold text-xl tabular-nums tracking-wider">20:00</span>
                         </div>
-                        <button onclick="confirmSubmitMock()" class="px-4 py-2.5 bg-gold-500 hover:bg-gold-400 text-navy-950 font-heading font-bold text-sm rounded-xl shadow transition">
-                            ส่งกระดาษคำตอบ
-                        </button>
+                        <button type="button" onclick="confirmSubmitMock()" class="btn btn-accent">ส่งคำตอบ</button>
                     </div>
                 </div>
 
-                <!-- Question Palette (Number Grid) -->
-                <div class="glass-card rounded-2xl p-4">
-                    <p class="text-xs font-bold text-slate-500 mb-2">แผนผังข้อสอบ (คลิกเพื่อข้ามไปทำข้อที่ต้องการ):</p>
-                    <div id="mock-palette" class="flex flex-wrap gap-1.5"></div>
+                <div class="card rounded-2xl p-4">
+                    <p class="text-sm font-medium text-navy-600 mb-3">แผนผังข้อสอบ · แตะเพื่อข้ามไปข้อนั้น</p>
+                    <div id="mock-palette" class="flex flex-wrap gap-2"></div>
                 </div>
 
-                <!-- Mock Question Display -->
-                <div class="glass-card rounded-2xl p-6 sm:p-8">
-                    <div class="flex justify-between items-center mb-4">
-                        <span class="font-heading font-bold text-navy-800 text-sm">ข้อที่ <span id="mock-q-num">1</span></span>
-                        <span id="mock-q-subtopic" class="text-xs px-2.5 py-1 bg-slate-100 text-slate-600 rounded-md">หัวข้อ</span>
+                <article class="card rounded-3xl p-5 sm:p-8">
+                    <div class="flex justify-between items-center gap-3 mb-5">
+                        <span class="font-heading font-bold text-navy-900">ข้อที่ <span id="mock-q-num" class="tabular-nums">1</span></span>
+                        <span id="mock-q-subtopic" class="chip">หัวข้อ</span>
                     </div>
-                    <div id="mock-passage-box" class="hidden mb-5 p-4 bg-slate-50 border-l-4 border-navy-600 rounded-r-xl text-sm sm:text-base text-slate-800 leading-relaxed whitespace-pre-line"></div>
+                    <div id="mock-passage-box" class="hidden mb-6 p-4 sm:p-5 bg-paper border border-line rounded-2xl text-[15px] sm:text-base text-navy-800 leading-relaxed whitespace-pre-line"></div>
                     <h3 id="mock-question-text" class="text-lg sm:text-xl font-semibold text-navy-950 leading-relaxed mb-6 whitespace-pre-line"></h3>
                     <div id="mock-options-list" class="space-y-3"></div>
 
-                    <div class="flex justify-between items-center mt-8 pt-4 border-t border-slate-200">
-                        <button onclick="navMockQuestion(-1)" id="mock-prev-btn" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 text-sm font-medium">
-                            <i class="fa-solid fa-arrow-left mr-1"></i> ข้อก่อนหน้า
+                    <div class="flex justify-between items-center gap-3 mt-8 pt-5 border-t border-line">
+                        <button type="button" onclick="navMockQuestion(-1)" id="mock-prev-btn" class="btn btn-outline">
+                            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> ข้อก่อนหน้า
                         </button>
-                        <button onclick="navMockQuestion(1)" id="mock-next-btn" class="px-5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-white text-sm font-medium">
-                            ข้อถัดไป <i class="fa-solid fa-arrow-right ml-1"></i>
+                        <button type="button" onclick="navMockQuestion(1)" id="mock-next-btn" class="btn btn-primary px-5">
+                            ข้อถัดไป <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
                         </button>
                     </div>
-                </div>
+                </article>
             </div>
 
-            <!-- Mock Exam Submit Confirmation Banner (Inline Modal Replacement) -->
-            <div id="mock-confirm-box" class="hidden fixed inset-0 bg-navy-950/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-                <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 text-center">
-                    <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mx-auto mb-3">
+            <!-- Submit confirm -->
+            <div id="mock-confirm-box" class="hidden fixed inset-0 bg-navy-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="mock-confirm-title">
+                <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl animate-fade-in">
+                    <span class="w-12 h-12 rounded-2xl bg-gold-50 text-gold-600 flex items-center justify-center text-xl" aria-hidden="true">
                         <i class="fa-solid fa-paper-plane"></i>
-                    </div>
-                    <h3 class="font-heading font-bold text-lg text-navy-900 mb-2">ยืนยันการส่งกระดาษคำตอบ?</h3>
-                    <p id="mock-confirm-msg" class="text-sm text-slate-600 mb-6">คุณทำข้อสอบไปแล้ว X จาก Y ข้อ เมื่อส่งแล้วจะไม่สามารถแก้ไขคำตอบได้</p>
-                    <div class="flex justify-center gap-3">
-                        <button onclick="closeConfirmMock()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-medium text-sm hover:bg-slate-50">กลับไปทำต่อ</button>
-                        <button onclick="finishMockExam()" class="px-5 py-2.5 rounded-xl bg-navy-900 text-white font-heading font-semibold text-sm hover:bg-navy-800">ส่งคำตอบและตรวจผล</button>
+                    </span>
+                    <h3 id="mock-confirm-title" class="mt-4 font-bold text-xl text-navy-900">ส่งกระดาษคำตอบ?</h3>
+                    <p id="mock-confirm-msg" class="mt-2 text-[15px] text-navy-600">คุณทำข้อสอบไปแล้ว X จาก Y ข้อ เมื่อส่งแล้วจะไม่สามารถแก้ไขคำตอบได้</p>
+                    <div class="mt-6 flex flex-col-reverse sm:flex-row sm:justify-end gap-2">
+                        <button type="button" onclick="closeConfirmMock()" class="btn btn-outline">กลับไปทำต่อ</button>
+                        <button type="button" onclick="finishMockExam()" class="btn btn-primary">ส่งคำตอบและตรวจผล</button>
                     </div>
                 </div>
             </div>
 
-            <!-- Mock Exam Result Report Screen -->
-            <div id="mock-result-screen" class="hidden space-y-6">
-                <div id="mock-overall-banner" class="rounded-2xl p-6 sm:p-8 text-white shadow-xl text-center">
+            <!-- Result -->
+            <div id="mock-result-screen" class="hidden space-y-6 max-w-4xl mx-auto">
+                <div id="mock-overall-banner" class="rounded-3xl p-6 sm:p-8 text-white text-center">
                     <!-- Injected via JS -->
                 </div>
 
@@ -629,14 +661,11 @@
                     <!-- Subject breakdown cards injected via JS -->
                 </div>
 
-                <!-- Review Wrong Answers -->
-                <div class="glass-card rounded-2xl p-6">
-                    <div class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-slate-200">
-                        <h3 class="font-heading font-bold text-lg text-navy-900">
-                            <i class="fa-solid fa-magnifying-glass-chart text-gold-600 mr-2"></i>เฉลยละเอียดข้อสอบชุดนี้
-                        </h3>
-                        <button onclick="resetMockToSetup()" class="px-4 py-2 bg-navy-900 text-white text-xs font-heading font-semibold rounded-xl hover:bg-navy-800">
-                            <i class="fa-solid fa-rotate-right mr-1"></i> สอบจำลองอีกครั้ง
+                <div class="card rounded-3xl p-5 sm:p-6">
+                    <div class="flex flex-wrap justify-between items-center gap-3 mb-5 pb-4 border-b border-line">
+                        <h3 class="font-bold text-xl text-navy-900">เฉลยละเอียดชุดนี้</h3>
+                        <button type="button" onclick="resetMockToSetup()" class="btn btn-primary">
+                            <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> สอบจำลองอีกครั้ง
                         </button>
                     </div>
                     <div id="mock-review-list" class="space-y-4"></div>
@@ -644,31 +673,32 @@
             </div>
         </section>
 
-        <!-- ==================== VIEW 4: CHEAT SHEET & STUDY GUIDE ==================== -->
+        <!-- ==================== VIEW 4: CHEAT SHEET ==================== -->
         <section id="view-cheatsheet" class="hidden space-y-6">
-            <div class="bg-navy-900 text-white rounded-2xl p-6 shadow-md">
-                <h2 class="text-xl sm:text-2xl font-bold font-heading mb-1">สรุปสูตรลัด & จุดเน้นออกสอบบ่อย ก.พ.</h2>
-                <p class="text-navy-200 text-sm">รวบรวมหัวใจสำคัญของกฎหมายทั้ง 6 ฉบับ สูตรคณิตศาสตร์ และไวยากรณ์อังกฤษ เพื่อทบทวนก่อนเข้าห้องสอบ</p>
+            <div class="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-navy-900">สรุปสูตรลัด & จุดเน้นออกสอบบ่อย</h2>
+                    <p class="text-navy-500 text-[15px] mt-1">กฎหมาย 6 ฉบับ สูตรคณิตศาสตร์ และไวยากรณ์อังกฤษ สำหรับทบทวนก่อนเข้าห้องสอบ</p>
+                </div>
+                <div class="seg overflow-x-auto max-w-full" role="tablist" aria-label="หมวดสรุป">
+                    <button type="button" role="tab" onclick="switchCheatTab('law')" id="cheat-tab-law" class="seg-btn" aria-selected="true" aria-controls="cheat-content-law">
+                        <i class="fa-solid fa-scale-balanced text-emerald-600" aria-hidden="true"></i>กฎหมาย 6 ฉบับ
+                    </button>
+                    <button type="button" role="tab" onclick="switchCheatTab('math')" id="cheat-tab-math" class="seg-btn" aria-selected="false" aria-controls="cheat-content-math">
+                        <i class="fa-solid fa-calculator text-blue-700" aria-hidden="true"></i>คณิต & ไทย
+                    </button>
+                    <button type="button" role="tab" onclick="switchCheatTab('eng')" id="cheat-tab-eng" class="seg-btn" aria-selected="false" aria-controls="cheat-content-eng">
+                        <i class="fa-solid fa-language text-amber-600" aria-hidden="true"></i>Grammar
+                    </button>
+                </div>
             </div>
 
-            <!-- Sub-tabs for Cheat Sheet -->
-            <div class="flex flex-wrap gap-2">
-                <button onclick="switchCheatTab('law')" id="cheat-tab-law" class="cheat-tab px-4 py-2.5 rounded-xl font-heading font-semibold text-sm bg-navy-900 text-white shadow">
-                    <i class="fa-solid fa-scale-balanced mr-1.5 text-gold-400"></i>สรุปกฎหมาย 6 ฉบับ
-                </button>
-                <button onclick="switchCheatTab('math')" id="cheat-tab-math" class="cheat-tab px-4 py-2.5 rounded-xl font-heading font-semibold text-sm bg-white text-navy-800 border border-slate-200 hover:bg-slate-50">
-                    <i class="fa-solid fa-calculator mr-1.5 text-blue-600"></i>สูตรลัดคณิตศาสตร์ & ไทย
-                </button>
-                <button onclick="switchCheatTab('eng')" id="cheat-tab-eng" class="cheat-tab px-4 py-2.5 rounded-xl font-heading font-semibold text-sm bg-white text-navy-800 border border-slate-200 hover:bg-slate-50">
-                    <i class="fa-solid fa-language mr-1.5 text-amber-600"></i>Grammar & ศัพท์ออกบ่อย
-                </button>
-            </div>
-
-            <!-- Cheat Content: LAW -->
-            <div id="cheat-content-law" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div class="glass-card rounded-2xl p-5 border-t-4 border-emerald-600">
-                    <h3 class="font-heading font-bold text-navy-900 text-base mb-2">1. พ.ร.บ. ระเบียบบริหารราชการแผ่นดิน พ.ศ. 2534</h3>
-                    <ul class="text-sm text-slate-700 space-y-2 list-disc pl-4">
+            <!-- LAW -->
+            <div id="cheat-content-law" role="tabpanel" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                <div class="card rounded-2xl p-5 sm:p-6">
+                    <p class="text-xs font-bold text-emerald-700">ฉบับที่ 1</p>
+                    <h3 class="font-bold text-navy-900 text-lg mt-1 mb-3">พ.ร.บ. ระเบียบบริหารราชการแผ่นดิน พ.ศ. 2534</h3>
+                    <ul class="prose-cheat">
                         <li><strong>ผู้รักษาการ:</strong> นายกรัฐมนตรี</li>
                         <li><strong>การจัดระเบียบ 3 ส่วน:</strong>
                             <br>- <em>ส่วนกลาง:</em> สำนักนายกฯ, กระทรวง, ทบวง, กรม (ทั้งหมดเป็น <strong>นิติบุคคล</strong>)
@@ -679,18 +709,20 @@
                     </ul>
                 </div>
 
-                <div class="glass-card rounded-2xl p-5 border-t-4 border-emerald-600">
-                    <h3 class="font-heading font-bold text-navy-900 text-base mb-2">2. พ.ร.ฎ. ว่าด้วยหลักเกณฑ์และวิธีการบริหารกิจการบ้านเมืองที่ดี พ.ศ. 2546</h3>
-                    <ul class="text-sm text-slate-700 space-y-2 list-disc pl-4">
+                <div class="card rounded-2xl p-5 sm:p-6">
+                    <p class="text-xs font-bold text-emerald-700">ฉบับที่ 2</p>
+                    <h3 class="font-bold text-navy-900 text-lg mt-1 mb-3">พ.ร.ฎ. ว่าด้วยหลักเกณฑ์และวิธีการบริหารกิจการบ้านเมืองที่ดี พ.ศ. 2546</h3>
+                    <ul class="prose-cheat">
                         <li><strong>ผู้รักษาการ:</strong> นายกรัฐมนตรี</li>
                         <li><strong>เป้าหมาย 7 ประการ:</strong> เกิดประโยชน์สุขประชาชน, เกิดผลสัมฤทธิ์ต่อภารกิจรัฐ, มีประสิทธิภาพและเกิดความคุ้มค่า, ไม่มีขั้นตอนเกินความจำเป็น, มีการปรับปรุงภารกิจให้ทันต่อสถานการณ์, ประชาชนได้รับการอำนวยความสะดวก, มีการประเมินผลการปฏิบัติราชการ</li>
                         <li><strong>จุดเน้นตัวเลข:</strong> แผนปฏิบัติราชการของส่วนราชการทำเป็น <strong>แผน 5 ปี</strong> / ประเมินผลความคุ้มค่าโดย สภาพัฒน์ฯ + สำนักงบประมาณ</li>
                     </ul>
                 </div>
 
-                <div class="glass-card rounded-2xl p-5 border-t-4 border-emerald-600">
-                    <h3 class="font-heading font-bold text-navy-900 text-base mb-2">3. พ.ร.บ. วิธีปฏิบัติราชการทางปกครอง พ.ศ. 2539</h3>
-                    <ul class="text-sm text-slate-700 space-y-2 list-disc pl-4">
+                <div class="card rounded-2xl p-5 sm:p-6">
+                    <p class="text-xs font-bold text-emerald-700">ฉบับที่ 3</p>
+                    <h3 class="font-bold text-navy-900 text-lg mt-1 mb-3">พ.ร.บ. วิธีปฏิบัติราชการทางปกครอง พ.ศ. 2539</h3>
+                    <ul class="prose-cheat">
                         <li><strong>ผู้รักษาการ:</strong> นายกรัฐมนตรี</li>
                         <li><strong>ระยะเวลาสำคัญ (ออกสอบทุกปี!):</strong>
                             <br>- อุทธรณ์คำสั่งทางปกครอง: ภายใน <strong>15 วัน</strong> นับแต่วันได้รับแจ้ง
@@ -701,9 +733,10 @@
                     </ul>
                 </div>
 
-                <div class="glass-card rounded-2xl p-5 border-t-4 border-emerald-600">
-                    <h3 class="font-heading font-bold text-navy-900 text-base mb-2">4. พ.ร.บ. ความรับผิดทางละเมิดของเจ้าหน้าที่ พ.ศ. 2539</h3>
-                    <ul class="text-sm text-slate-700 space-y-2 list-disc pl-4">
+                <div class="card rounded-2xl p-5 sm:p-6">
+                    <p class="text-xs font-bold text-emerald-700">ฉบับที่ 4</p>
+                    <h3 class="font-bold text-navy-900 text-lg mt-1 mb-3">พ.ร.บ. ความรับผิดทางละเมิดของเจ้าหน้าที่ พ.ศ. 2539</h3>
+                    <ul class="prose-cheat">
                         <li><strong>ผู้รักษาการ:</strong> นายกรัฐมนตรี</li>
                         <li><strong>หลักการฟ้องร้อง:</strong>
                             <br>- กระทำ <em>ในหน้าที่</em>: ผู้เสียหายต้องฟ้อง <strong>หน่วยงานของรัฐ</strong> เท่านั้น (ห้ามฟ้องเจ้าหน้าที่โดยตรง)
@@ -714,9 +747,10 @@
                     </ul>
                 </div>
 
-                <div class="glass-card rounded-2xl p-5 border-t-4 border-emerald-600">
-                    <h3 class="font-heading font-bold text-navy-900 text-base mb-2">5. พ.ร.บ. มาตรฐานทางจริยธรรม พ.ศ. 2562</h3>
-                    <ul class="text-sm text-slate-700 space-y-2 list-disc pl-4">
+                <div class="card rounded-2xl p-5 sm:p-6">
+                    <p class="text-xs font-bold text-emerald-700">ฉบับที่ 5</p>
+                    <h3 class="font-bold text-navy-900 text-lg mt-1 mb-3">พ.ร.บ. มาตรฐานทางจริยธรรม พ.ศ. 2562</h3>
+                    <ul class="prose-cheat">
                         <li><strong>ผู้รักษาการ:</strong> นายกรัฐมนตรี</li>
                         <li><strong>มาตรฐานทางจริยธรรม 7 ข้อ:</strong>
                             1. ยึดมั่นในสถาบันหลักของประเทศ 2. ซื่อสัตย์สุจริต มีจิตสำนึกที่ดี 3. กล้าตัดสินใจและกระทำในสิ่งที่ถูกต้องชอบธรรม 4. คิดถึงประโยชน์ส่วนรวมมากกว่าส่วนตัว 5. มุ่งผลสัมฤทธิ์ของงาน 6. ปฏิบัติหน้าที่อย่างเป็นธรรมและไม่เลือกปฏิบัติ 7. ดำรงตนเป็นแบบอย่างที่ดีและรักษาภาพลักษณ์ของทางราชการ
@@ -725,9 +759,10 @@
                     </ul>
                 </div>
 
-                <div class="glass-card rounded-2xl p-5 border-t-4 border-emerald-600">
-                    <h3 class="font-heading font-bold text-navy-900 text-base mb-2">6. ประมวลกฎหมายอาญา (ความผิดต่อตำแหน่งหน้าที่ราชการ)</h3>
-                    <ul class="text-sm text-slate-700 space-y-2 list-disc pl-4">
+                <div class="card rounded-2xl p-5 sm:p-6">
+                    <p class="text-xs font-bold text-emerald-700">ฉบับที่ 6</p>
+                    <h3 class="font-bold text-navy-900 text-lg mt-1 mb-3">ประมวลกฎหมายอาญา (ความผิดต่อตำแหน่งหน้าที่ราชการ)</h3>
+                    <ul class="prose-cheat">
                         <li><strong>มาตรา 147 (ยักยอก):</strong> มีหน้าที่ดูแลรักษาทรัพย์ แล้วเบียดบังเอาเป็นของตน</li>
                         <li><strong>มาตรา 148 (ข่มขืนใจ):</strong> ใช้อำนาจในตำแหน่งโดยมิชอบ ข่มขืนใจให้ผู้อื่นมอบทรัพย์สินให้</li>
                         <li><strong>มาตรา 149 (เรียกรับสินบน):</strong> เรียก รับ หรือยอมจะรับทรัพย์สิน เพื่อกระทำการหรือไม่กระทำการในตำแหน่ง (แม้จะชอบหรือไม่ชอบด้วยหน้าที่ก็ตาม)</li>
@@ -736,11 +771,12 @@
                 </div>
             </div>
 
-            <!-- Cheat Content: MATH -->
-            <div id="cheat-content-math" class="hidden grid-cols-1 md:grid-cols-2 gap-5">
-                <div class="glass-card rounded-2xl p-5 border-t-4 border-blue-600">
-                    <h3 class="font-heading font-bold text-navy-900 text-base mb-2">สูตรเงื่อนไขสัญลักษณ์ (เก็บเต็ม 10 ข้อ!)</h3>
-                    <ul class="text-sm text-slate-700 space-y-2 list-disc pl-4">
+            <!-- MATH -->
+            <div id="cheat-content-math" role="tabpanel" class="hidden grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                <div class="card rounded-2xl p-5 sm:p-6">
+                    <p class="text-xs font-bold text-blue-700">คิดวิเคราะห์</p>
+                    <h3 class="font-bold text-navy-900 text-lg mt-1 mb-3">สูตรเงื่อนไขสัญลักษณ์ (เก็บเต็ม 10 ข้อ!)</h3>
+                    <ul class="prose-cheat">
                         <li><strong>เครื่องหมายไปทางเดียวกัน:</strong>
                             <br>- เจอ <code>&gt;</code> แม้แต่ตัวเดียว สรุปได้ <code>&gt;</code> ทันที (เช่น $A \ge B > C \rightarrow A > C$)
                             <br>- เจอ <code>&ge;</code> ทุกตัว สรุปได้ <code>&ge;</code> (เช่น $A \ge B \ge C \rightarrow A \ge C$)
@@ -755,9 +791,10 @@
                     </ul>
                 </div>
 
-                <div class="glass-card rounded-2xl p-5 border-t-4 border-blue-600">
-                    <h3 class="font-heading font-bold text-navy-900 text-base mb-2">สูตรคณิตศาสตร์ทั่วไปออกบ่อย</h3>
-                    <ul class="text-sm text-slate-700 space-y-2 list-disc pl-4">
+                <div class="card rounded-2xl p-5 sm:p-6">
+                    <p class="text-xs font-bold text-blue-700">คิดวิเคราะห์</p>
+                    <h3 class="font-bold text-navy-900 text-lg mt-1 mb-3">สูตรคณิตศาสตร์ทั่วไปออกบ่อย</h3>
+                    <ul class="prose-cheat">
                         <li><strong>ร้อยละการเปลี่ยนแปลง:</strong> $\frac{\text{ผลต่าง}}{\text{ค่าเริ่มต้น}} \times 100$</li>
                         <li><strong>กำไร / ขาดทุน:</strong> คิดเทียบจาก <strong>ทุน</strong> เสมอ (หากโจทย์ให้ราคาขายและ % กำไรมา ให้เทียบบัญญัติไตรยางศ์จากทุน 100)</li>
                         <li><strong>นับขาและหัวสัตว์:</strong> จำนวนสัตว์ 4 ขา = $\frac{\text{ขารวม} - (2 \times \text{หัวรวม})}{2}$</li>
@@ -767,11 +804,12 @@
                 </div>
             </div>
 
-            <!-- Cheat Content: ENGLISH -->
-            <div id="cheat-content-eng" class="hidden grid-cols-1 md:grid-cols-2 gap-5">
-                <div class="glass-card rounded-2xl p-5 border-t-4 border-amber-500">
-                    <h3 class="font-heading font-bold text-navy-900 text-base mb-2">โครงสร้าง Grammar ที่ออกสอบทุกปี</h3>
-                    <ul class="text-sm text-slate-700 space-y-2 list-disc pl-4">
+            <!-- ENGLISH -->
+            <div id="cheat-content-eng" role="tabpanel" class="hidden grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                <div class="card rounded-2xl p-5 sm:p-6">
+                    <p class="text-xs font-bold text-amber-700">ภาษาอังกฤษ</p>
+                    <h3 class="font-bold text-navy-900 text-lg mt-1 mb-3">โครงสร้าง Grammar ที่ออกสอบทุกปี</h3>
+                    <ul class="prose-cheat">
                         <li><strong>If-Clause (ประโยคเงื่อนไข):</strong>
                             <br>- <em>Type 1 (เป็นไปได้):</em> If + S. + V.1, S. + will + V.inf
                             <br>- <em>Type 2 (สมมติปัจจุบัน):</em> If + S. + V.2 (ใช้ <strong>were</strong> ทุกประธาน), S. + would + V.inf
@@ -785,9 +823,10 @@
                     </ul>
                 </div>
 
-                <div class="glass-card rounded-2xl p-5 border-t-4 border-amber-500">
-                    <h3 class="font-heading font-bold text-navy-900 text-base mb-2">คำเชื่อม (Connectors) ออกสอบบ่อย</h3>
-                    <ul class="text-sm text-slate-700 space-y-2 list-disc pl-4">
+                <div class="card rounded-2xl p-5 sm:p-6">
+                    <p class="text-xs font-bold text-amber-700">ภาษาอังกฤษ</p>
+                    <h3 class="font-bold text-navy-900 text-lg mt-1 mb-3">คำเชื่อม (Connectors) ออกสอบบ่อย</h3>
+                    <ul class="prose-cheat">
                         <li><strong>บอกความขัดแย้ง (ตามด้วยประโยค S+V):</strong> Although, Though, Even though, However, Nevertheless (แปลว่า แม้ว่า / อย่างไรก็ตาม)</li>
                         <li><strong>บอกความขัดแย้ง (ตามด้วยคำนาม/V.ing):</strong> Despite, In spite of (ห้ามมี of หลัง Despite เด็ดขาด!)</li>
                         <li><strong>บอกสาเหตุ (ตามด้วยประโยค S+V):</strong> Because, Since, As (แปลว่า เพราะว่า)</li>
@@ -798,17 +837,14 @@
         </section>
 
         <!-- ==================== VIEW 5: BOOKMARKS ==================== -->
-        <section id="view-bookmarks" class="hidden space-y-6">
-            <div class="glass-card rounded-2xl p-6 flex flex-wrap justify-between items-center gap-4">
+        <section id="view-bookmarks" class="hidden space-y-6 max-w-4xl mx-auto">
+            <div class="flex flex-wrap justify-between items-end gap-4">
                 <div>
-                    <h2 class="text-xl font-bold font-heading text-navy-900 flex items-center gap-2">
-                        <i class="fa-solid fa-bookmark text-gold-500"></i>
-                        <span>คลังข้อสอบที่บันทึกไว้ทบทวน</span>
-                    </h2>
-                    <p class="text-sm text-slate-500 mt-1">รวมข้อสอบที่คุณกดปุ่มบันทึกไว้ เพื่อนำกลับมาฝึกซ้ำและจำจุดสำคัญก่อนวันสอบจริง</p>
+                    <h2 class="text-2xl font-bold text-navy-900">ข้อที่บันทึกไว้ทบทวน</h2>
+                    <p class="text-navy-500 text-[15px] mt-1">ข้อที่คุณกดบันทึกไว้ กลับมาฝึกซ้ำก่อนวันสอบจริง</p>
                 </div>
-                <button onclick="practiceBookmarkedQuestions()" id="btn-practice-bookmarks" class="px-5 py-2.5 bg-navy-900 hover:bg-navy-800 text-white font-heading font-semibold text-sm rounded-xl shadow transition disabled:opacity-40">
-                    <i class="fa-solid fa-play mr-1.5 text-gold-400"></i>ฝึกทำเฉพาะข้อที่บันทึกไว้
+                <button type="button" onclick="practiceBookmarkedQuestions()" id="btn-practice-bookmarks" class="btn btn-primary px-5">
+                    <i class="fa-solid fa-play text-gold-300" aria-hidden="true"></i>ฝึกเฉพาะข้อที่บันทึก
                 </button>
             </div>
 
@@ -820,49 +856,46 @@
     </main>
 
     <!-- Reset Confirmation Modal -->
-    <div id="reset-modal" class="hidden fixed inset-0 bg-navy-950/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center">
-            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-xl mx-auto mb-3">
+    <div id="reset-modal" class="hidden fixed inset-0 bg-navy-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-7 shadow-2xl animate-fade-in">
+            <span class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl" aria-hidden="true">
                 <i class="fa-solid fa-trash-can"></i>
-            </div>
-            <h3 class="font-heading font-bold text-lg text-navy-900 mb-2">ล้างข้อมูลสถิติทั้งหมด?</h3>
-            <p class="text-sm text-slate-600 mb-6">ประวัติการทำข้อสอบ คะแนนความแม่นยำ และข้อที่บันทึกไว้จะถูกรีเซ็ตกลับเป็นเริ่มต้น</p>
-            <div class="flex justify-center gap-3">
-                <button onclick="document.getElementById('reset-modal').classList.add('hidden')" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-medium">ยกเลิก</button>
-                <button onclick="executeResetProgress()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">ยืนยันการล้างข้อมูล</button>
+            </span>
+            <h3 id="reset-modal-title" class="mt-4 font-bold text-xl text-navy-900">ล้างสถิติทั้งหมด?</h3>
+            <p class="mt-2 text-[15px] text-navy-600">ประวัติการทำข้อสอบ ความแม่นยำ และข้อที่บันทึกไว้จะถูกรีเซ็ตทั้งหมด ย้อนกลับไม่ได้</p>
+            <div class="mt-6 flex flex-col-reverse sm:flex-row sm:justify-end gap-2">
+                <button type="button" onclick="document.getElementById('reset-modal').classList.add('hidden')" class="btn btn-outline">ยกเลิก</button>
+                <button type="button" onclick="executeResetProgress()" class="btn bg-rose-600 hover:bg-rose-700 text-white">ล้างข้อมูล</button>
             </div>
         </div>
     </div>
 
     <!-- AI Chat Modal -->
-    <div id="ai-modal" class="hidden fixed inset-0 bg-navy-950/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-2xl w-full h-[85vh] flex flex-col shadow-2xl overflow-hidden">
-            <div class="px-5 py-3 bg-navy-900 text-white flex items-center gap-3">
-                <i class="fa-solid fa-robot text-gold-400 text-lg"></i>
+    <div id="ai-modal" class="hidden fixed inset-0 bg-navy-950/60 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center sm:p-4" role="dialog" aria-modal="true" aria-label="ถาม AI เกี่ยวกับข้อนี้">
+        <div class="bg-white sm:rounded-3xl rounded-t-3xl max-w-2xl w-full h-[88vh] sm:h-[80vh] flex flex-col shadow-2xl overflow-hidden animate-fade-in">
+            <div class="px-4 sm:px-5 py-3 border-b border-line flex items-center gap-3">
+                <span class="w-9 h-9 shrink-0 rounded-xl bg-navy-900 text-gold-300 flex items-center justify-center" aria-hidden="true"><i class="fa-solid fa-robot"></i></span>
                 <div class="min-w-0 flex-grow">
-                    <p class="font-heading font-bold text-sm">ถาม AI เกี่ยวกับข้อนี้</p>
-                    <p id="ai-modal-sub" class="text-xs text-navy-200 truncate"></p>
+                    <p class="font-heading font-bold text-navy-900">ถาม AI เกี่ยวกับข้อนี้</p>
+                    <p id="ai-modal-sub" class="text-xs text-navy-500 truncate"></p>
                 </div>
-                <button onclick="clearAiChat()" class="text-xs text-navy-200 hover:text-white shrink-0"><i class="fa-solid fa-trash-can mr-1"></i>ล้างแชทข้อนี้</button>
-                <button onclick="closeAiChat()" aria-label="ปิด" class="text-navy-200 hover:text-white text-lg shrink-0"><i class="fa-solid fa-xmark"></i></button>
+                <button type="button" onclick="clearAiChat()" class="shrink-0 text-sm text-navy-500 hover:text-rose-700 hover:bg-rose-50 rounded-lg px-2.5 min-h-[40px] inline-flex items-center gap-1.5"><i class="fa-solid fa-trash-can" aria-hidden="true"></i><span class="hidden sm:inline">ล้างแชท</span></button>
+                <button type="button" onclick="closeAiChat()" aria-label="ปิด" class="shrink-0 w-10 h-10 rounded-lg text-navy-500 hover:text-navy-900 hover:bg-navy-50 text-lg"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
             </div>
-            <div id="ai-messages" class="flex-grow overflow-y-auto p-4 space-y-3 bg-slate-50"></div>
-            <form onsubmit="sendAiMessage(event)" class="p-3 border-t border-slate-200 flex gap-2">
-                <input id="ai-input" autocomplete="off" placeholder="เช่น ทำไมข้อที่ฉันเลือกถึงผิด / ขอวิธีคิดที่เร็วกว่านี้" class="flex-grow rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-navy-800 focus:outline-none">
-                <button id="ai-send-btn" type="submit" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold disabled:opacity-40"><i class="fa-solid fa-paper-plane"></i></button>
+            <div id="ai-messages" class="flex-grow overflow-y-auto p-4 space-y-3 bg-paper"></div>
+            <form onsubmit="sendAiMessage(event)" class="p-3 border-t border-line flex gap-2" style="padding-bottom: max(0.75rem, env(safe-area-inset-bottom))">
+                <label for="ai-input" class="sr-only">คำถามถึง AI</label>
+                <input id="ai-input" autocomplete="off" placeholder="เช่น ทำไมข้อที่ฉันเลือกถึงผิด / ขอวิธีคิดที่เร็วกว่านี้" class="field flex-grow">
+                <button id="ai-send-btn" type="submit" class="btn btn-primary w-12 px-0" aria-label="ส่งคำถาม"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
             </form>
         </div>
     </div>
 
     <!-- Footer -->
-    <footer class="bg-navy-950 text-navy-300 py-6 mt-12 border-t border-navy-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
-            <div class="flex items-center space-x-2">
-                <i class="fa-solid fa-graduation-cap text-gold-400 text-base"></i>
-                <span class="font-heading font-semibold text-white">ติวรอด ก.พ.</span>
-                <span>— ระบบติวสอบ ก.พ. ภาค ก. ส่วนตัว</span>
-            </div>
-            <p>พัฒนาเพื่อผู้เตรียมสอบเข้ารับราชการ • ขอให้ทุกท่านสอบผ่านได้บรรจุตามเป้าหมายครับ</p>
+    <footer class="border-t border-line mb-20 md:mb-0">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row justify-between items-center gap-2 text-sm text-navy-500">
+            <p><span class="font-heading font-bold text-navy-800">ติวรอด ก.พ.</span> · ระบบติวสอบ ก.พ. ภาค ก. ส่วนตัว</p>
+            <p>ขอให้สอบผ่านได้บรรจุตามเป้าหมาย</p>
         </div>
     </footer>
 
@@ -1471,21 +1504,12 @@
         // ==========================================
         function switchView(viewName) {
             const views = ['dashboard', 'tutor', 'mock', 'cheatsheet', 'bookmarks'];
-            views.forEach(v => {
-                document.getElementById(`view-${v}`).classList.add('hidden');
-                const navBtn = document.getElementById(`nav-${v}`);
-                if (navBtn) {
-                    navBtn.classList.remove('text-white', 'border-b-2', 'border-gold-500', 'bg-navy-900/50');
-                    navBtn.classList.add('text-navy-200');
-                }
-            });
-
+            views.forEach(v => document.getElementById(`view-${v}`).classList.add('hidden'));
             document.getElementById(`view-${viewName}`).classList.remove('hidden');
-            const activeBtn = document.getElementById(`nav-${viewName}`);
-            if (activeBtn) {
-                activeBtn.classList.remove('text-navy-200');
-                activeBtn.classList.add('text-white', 'border-b-2', 'border-gold-500', 'bg-navy-900/50');
-            }
+            document.querySelectorAll('[data-nav]').forEach(btn => {
+                if (btn.dataset.nav === viewName) btn.setAttribute('aria-current', 'page');
+                else btn.removeAttribute('aria-current');
+            });
 
             if (viewName === 'dashboard') updateDashboardStats();
             if (viewName === 'bookmarks') renderBookmarksList();
@@ -1498,18 +1522,17 @@
 
             const btnBac = document.getElementById('btn-deg-bachelor');
             const btnMas = document.getElementById('btn-deg-master');
+            btnBac.setAttribute('aria-pressed', String(deg === 'bachelor'));
+            btnMas.setAttribute('aria-pressed', String(deg === 'master'));
+            document.getElementById('acc-req-analytical').style.left = deg === 'master' ? '65%' : '60%';
 
             if (deg === 'bachelor') {
-                btnBac.className = 'px-2.5 py-1 text-xs font-heading font-medium rounded-md bg-gold-500 text-navy-950 transition';
-                btnMas.className = 'px-2.5 py-1 text-xs font-heading font-medium rounded-md text-navy-200 hover:text-white transition';
                 document.getElementById('stat-degree-label').textContent = 'ป.ตรี / ปวส.';
                 document.getElementById('criteria-degree-text').textContent = 'ระดับ ป.ตรี / ปวส.';
                 document.getElementById('pass-badge-1').textContent = 'เกณฑ์ผ่าน: 60% (60 คะแนน)';
                 document.getElementById('mock-setup-degree').textContent = 'ระดับ ป.ตรี / ปวส.';
                 document.getElementById('mock-req-1').textContent = '60%';
             } else {
-                btnMas.className = 'px-2.5 py-1 text-xs font-heading font-medium rounded-md bg-gold-500 text-navy-950 transition';
-                btnBac.className = 'px-2.5 py-1 text-xs font-heading font-medium rounded-md text-navy-200 hover:text-white transition';
                 document.getElementById('stat-degree-label').textContent = 'ป.โท';
                 document.getElementById('criteria-degree-text').textContent = 'ระดับปริญญาโท';
                 document.getElementById('pass-badge-1').textContent = 'เกณฑ์ผ่าน: 65% (65 คะแนน)';
@@ -1538,7 +1561,7 @@
             document.getElementById('stat-total-correct').textContent = totalCorrect;
             document.getElementById('stat-accuracy').textContent = overallAcc;
             document.getElementById('stat-bookmarks').textContent = appState.bookmarks.length;
-            document.getElementById('bookmark-count').textContent = appState.bookmarks.length;
+            document.querySelectorAll('[data-bookmark-count]').forEach(el => el.textContent = appState.bookmarks.length);
 
             // Last Mock Result
             const lastMockEl = document.getElementById('stat-last-mock');
@@ -1586,9 +1609,11 @@
                         {
                             label: 'คะแนนของคุณ (%)',
                             data: [catAccuracies.analytical, catAccuracies.english, catAccuracies.law],
-                            backgroundColor: 'rgba(16, 42, 67, 0.25)',
-                            borderColor: '#102a43',
-                            pointBackgroundColor: '#f59e0b',
+                            backgroundColor: 'rgba(21, 30, 47, 0.12)',
+                            borderColor: '#151e2f',
+                            pointBackgroundColor: '#e08e14',
+                            pointBorderColor: '#ffffff',
+                            pointRadius: 4,
                             borderWidth: 2
                         },
                         {
@@ -1609,14 +1634,16 @@
                         r: {
                             min: 0,
                             max: 100,
-                            ticks: { stepSize: 25, font: { size: 10 } },
-                            pointLabels: { font: { family: 'Prompt', size: 12, weight: 'bold' }, color: '#1e293b' }
+                            ticks: { stepSize: 25, font: { size: 11 }, color: '#6f7e99', backdropColor: 'transparent' },
+                            grid: { color: '#e6e3da' },
+                            angleLines: { color: '#e6e3da' },
+                            pointLabels: { font: { family: 'Anuphan', size: 13, weight: '600' }, color: '#151e2f' }
                         }
                     },
                     plugins: {
                         legend: {
                             position: 'bottom',
-                            labels: { font: { family: 'Sarabun', size: 11 } }
+                            labels: { font: { family: 'IBM Plex Sans Thai', size: 12 }, color: '#3a4862', usePointStyle: true, boxWidth: 8 }
                         }
                     }
                 }
@@ -1721,36 +1748,36 @@
             q.options.forEach((optText, idx) => {
                 const btn = document.createElement('button');
                 btn.disabled = hasAnswered;
-                let baseClass = 'option-btn w-full text-left p-4 rounded-xl border-2 flex items-start space-x-3 text-sm sm:text-base font-medium ';
+                let baseClass = 'option-btn w-full text-left p-4 rounded-2xl border-2 flex items-start gap-3 text-[15px] sm:text-base font-medium min-h-[56px] ';
 
                 if (!hasAnswered) {
-                    baseClass += 'border-slate-200 bg-white text-slate-800';
+                    baseClass += 'border-line bg-white text-navy-900';
                 } else {
                     if (idx === q.answer) {
                         baseClass += 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
                     } else if (idx === previousSelection && previousSelection !== q.answer) {
                         baseClass += 'border-rose-500 bg-rose-50 text-rose-950';
                     } else {
-                        baseClass += 'border-slate-200 bg-slate-50 text-slate-400 opacity-75';
+                        baseClass += 'border-line bg-paper text-navy-400';
                     }
                 }
 
                 btn.className = baseClass;
                 btn.onclick = () => handleTutorAnswer(idx);
 
-                let iconHtml = `<span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${
-                    !hasAnswered ? 'bg-navy-100 text-navy-900' :
+                let iconHtml = `<span class="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold font-heading shrink-0 ${
+                    !hasAnswered ? 'bg-navy-50 text-navy-800' :
                     idx === q.answer ? 'bg-emerald-600 text-white' :
-                    idx === previousSelection ? 'bg-rose-600 text-white' : 'bg-slate-200 text-slate-500'
+                    idx === previousSelection ? 'bg-rose-600 text-white' : 'bg-navy-100 text-navy-400'
                 }">${thaiChoices[idx]}</span>`;
 
                 let statusIcon = '';
                 if (hasAnswered) {
-                    if (idx === q.answer) statusIcon = '<i class="fa-solid fa-circle-check text-emerald-600 text-lg ml-auto shrink-0"></i>';
-                    else if (idx === previousSelection) statusIcon = '<i class="fa-solid fa-circle-xmark text-rose-600 text-lg ml-auto shrink-0"></i>';
+                    if (idx === q.answer) statusIcon = '<i class="fa-solid fa-circle-check text-emerald-600 text-lg ml-auto shrink-0 pt-1" aria-label="คำตอบที่ถูก"></i>';
+                    else if (idx === previousSelection) statusIcon = '<i class="fa-solid fa-circle-xmark text-rose-600 text-lg ml-auto shrink-0 pt-1" aria-label="คำตอบที่คุณเลือก"></i>';
                 }
 
-                btn.innerHTML = `${iconHtml}<span class="flex-grow pt-0.5">${optText}</span>${statusIcon}`;
+                btn.innerHTML = `${iconHtml}<span class="flex-grow pt-1">${optText}</span>${statusIcon}`;
                 optionsContainer.appendChild(btn);
             });
 
@@ -1762,10 +1789,10 @@
                 const statusEl = document.getElementById('tutor-result-status');
 
                 if (isCorrect) {
-                    headerEl.className = 'px-5 py-3 font-heading font-bold text-white flex items-center justify-between bg-emerald-600';
+                    headerEl.className = 'px-5 py-3.5 font-heading font-bold text-white flex items-center justify-between bg-emerald-700';
                     statusEl.innerHTML = '<i class="fa-solid fa-circle-check mr-2"></i>ยอดเยี่ยม! คุณตอบถูกต้อง';
                 } else {
-                    headerEl.className = 'px-5 py-3 font-heading font-bold text-white flex items-center justify-between bg-rose-600';
+                    headerEl.className = 'px-5 py-3.5 font-heading font-bold text-white flex items-center justify-between bg-rose-700';
                     statusEl.innerHTML = `<i class="fa-solid fa-circle-xmark mr-2"></i>ยังไม่ถูกครับ (คำตอบที่ถูกคือ ${thaiChoices[q.answer]})`;
                 }
 
@@ -1821,10 +1848,10 @@
             const btn = document.getElementById('tutor-bookmark-btn');
             const isBookmarked = appState.bookmarks.includes(qId);
             if (isBookmarked) {
-                btn.className = 'px-3 py-1.5 rounded-lg border border-gold-400 bg-gold-50 text-gold-800 text-xs font-bold flex items-center gap-1.5 transition';
+                btn.className = 'btn min-h-[40px] px-3 text-sm border border-gold-300 bg-gold-50 text-gold-800 hover:bg-gold-100';
                 btn.innerHTML = '<i class="fa-solid fa-bookmark text-gold-500"></i><span>บันทึกแล้ว</span>';
             } else {
-                btn.className = 'px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-600 text-xs font-medium flex items-center gap-1.5 transition';
+                btn.className = 'btn btn-outline min-h-[40px] px-3 text-sm';
                 btn.innerHTML = '<i class="fa-regular fa-bookmark"></i><span>บันทึกข้อนี้</span>';
             }
         }
@@ -1845,7 +1872,7 @@
                 showToast('นำข้อสอบออกจากรายการทบทวนแล้ว');
             }
             saveAppState();
-            document.getElementById('bookmark-count').textContent = appState.bookmarks.length;
+            document.querySelectorAll('[data-bookmark-count]').forEach(el => el.textContent = appState.bookmarks.length);
             document.getElementById('stat-bookmarks').textContent = appState.bookmarks.length;
         }
 
@@ -1856,8 +1883,8 @@
             if (appState.bookmarks.length === 0) {
                 practiceBtn.disabled = true;
                 container.innerHTML = `
-                    <div class="glass-card rounded-2xl p-10 text-center text-slate-500">
-                        <i class="fa-regular fa-bookmark text-4xl text-slate-300 mb-3 block"></i>
+                    <div class="glass-card rounded-2xl p-10 text-center text-navy-500">
+                        <i class="fa-regular fa-bookmark text-4xl text-navy-300 mb-3 block"></i>
                         <p class="font-heading font-semibold text-navy-900 text-base">ยังไม่มีข้อสอบที่บันทึกไว้</p>
                         <p class="text-xs mt-1">ขณะฝึกทำข้อสอบ คุณสามารถกดปุ่ม "บันทึกข้อนี้" เพื่อเก็บข้อที่ทำผิดหรือข้อสำคัญไว้ทบทวนได้ที่นี่</p>
                     </div>
@@ -1871,20 +1898,20 @@
                 const q = QUESTION_BANK.find(item => item.id === id);
                 if (!q) return '';
                 return `
-                    <div class="glass-card rounded-2xl p-5 border-l-4 border-gold-500">
+                    <div class="glass-card rounded-2xl p-5 sm:p-6">
                         <div class="flex justify-between items-start gap-3 mb-2">
                             <div class="flex flex-wrap gap-2">
-                                <span class="px-2.5 py-0.5 bg-navy-900 text-white text-xs rounded font-semibold">${q.categoryName}</span>
-                                <span class="px-2.5 py-0.5 bg-slate-100 text-slate-700 text-xs rounded">${q.subtopic}</span>
+                                <span class="chip bg-navy-900 text-white">${q.categoryName}</span>
+                                <span class="chip">${q.subtopic}</span>
                             </div>
-                            <button onclick="removeBookmarkAndRefresh('${q.id}')" class="text-xs text-rose-600 hover:underline font-medium shrink-0">
+                            <button type="button" onclick="removeBookmarkAndRefresh('${q.id}')" class="text-sm text-rose-700 hover:bg-rose-50 rounded-lg px-2.5 min-h-[36px] font-medium shrink-0">
                                 <i class="fa-solid fa-trash-can mr-1"></i>ลบออก
                             </button>
                         </div>
                         <p class="font-semibold text-navy-950 text-sm sm:text-base mt-2 whitespace-pre-line">${i + 1}. ${q.question}</p>
                         <div class="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs sm:text-sm text-emerald-950">
                             <p class="font-bold text-emerald-800 mb-1"><i class="fa-solid fa-check-circle mr-1"></i>เฉลย: ${thaiChoices[q.answer]} ${q.options[q.answer]}</p>
-                            <p class="text-slate-700 whitespace-pre-line">${q.explanation}</p>
+                            <p class="text-navy-700 whitespace-pre-line">${q.explanation}</p>
                         </div>
                     </div>
                 `;
@@ -1914,13 +1941,9 @@
             mockState.presetQuestions = numQuestions;
             mockState.presetMinutes = minutes;
 
-            document.getElementById('preset-15').className = numQuestions === 15
-                ? 'preset-card cursor-pointer border-2 border-navy-800 bg-navy-50 rounded-xl p-4 transition'
-                : 'preset-card cursor-pointer border-2 border-slate-200 hover:border-navy-400 bg-white rounded-xl p-4 transition';
+            document.getElementById('preset-15').setAttribute('aria-pressed', String(numQuestions === 15));
 
-            document.getElementById('preset-30').className = numQuestions === 30
-                ? 'preset-card cursor-pointer border-2 border-navy-800 bg-navy-50 rounded-xl p-4 transition'
-                : 'preset-card cursor-pointer border-2 border-slate-200 hover:border-navy-400 bg-white rounded-xl p-4 transition';
+            document.getElementById('preset-30').setAttribute('aria-pressed', String(numQuestions === 30));
         }
 
         function startMockExam() {
@@ -1991,9 +2014,12 @@
 
                 const btn = document.createElement('button');
                 btn.textContent = idx + 1;
-                btn.className = `w-8 h-8 rounded-lg text-xs font-bold transition ${
-                    isCurrent ? 'ring-2 ring-gold-500 bg-navy-900 text-white' :
-                    isAnswered ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                btn.type = 'button';
+                btn.setAttribute('aria-label', `ข้อ ${idx + 1}${isAnswered ? ' ตอบแล้ว' : ''}`);
+                if (isCurrent) btn.setAttribute('aria-current', 'step');
+                btn.className = `w-10 h-10 rounded-xl text-sm font-bold font-heading tabular-nums transition-colors ${
+                    isCurrent ? 'ring-2 ring-offset-2 ring-gold-400 bg-navy-900 text-white' :
+                    isAnswered ? 'bg-emerald-600 text-white hover:bg-emerald-700' : 'bg-navy-50 text-navy-700 hover:bg-navy-100'
                 }`;
                 btn.onclick = () => {
                     mockState.currentIndex = idx;
@@ -2030,8 +2056,10 @@
             q.options.forEach((opt, idx) => {
                 const isSelected = currentAns === idx;
                 const btn = document.createElement('button');
-                btn.className = `w-full text-left p-4 rounded-xl border-2 flex items-start space-x-3 text-sm sm:text-base font-medium transition ${
-                    isSelected ? 'border-navy-900 bg-navy-50 text-navy-950 font-semibold' : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-800'
+                btn.type = 'button';
+                btn.setAttribute('aria-pressed', String(isSelected));
+                btn.className = `option-btn w-full text-left p-4 rounded-2xl border-2 flex items-start gap-3 text-[15px] sm:text-base font-medium min-h-[56px] ${
+                    isSelected ? 'border-navy-900 bg-navy-50 text-navy-950 font-semibold' : 'border-line bg-white text-navy-900'
                 }`;
                 btn.onclick = () => {
                     mockState.answers[mockState.currentIndex] = idx;
@@ -2040,10 +2068,10 @@
                 };
 
                 btn.innerHTML = `
-                    <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${
-                        isSelected ? 'bg-navy-900 text-gold-400' : 'bg-slate-100 text-slate-700'
+                    <span class="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold font-heading shrink-0 ${
+                        isSelected ? 'bg-navy-900 text-gold-300' : 'bg-navy-50 text-navy-800'
                     }">${thaiChoices[idx]}</span>
-                    <span class="pt-0.5">${opt}</span>
+                    <span class="pt-1">${opt}</span>
                 `;
                 optionsList.appendChild(btn);
             });
@@ -2123,25 +2151,25 @@
             // Render Overall Banner
             const banner = document.getElementById('mock-overall-banner');
             if (allPassed) {
-                banner.className = 'rounded-2xl p-6 sm:p-8 text-white shadow-xl text-center bg-gradient-to-r from-emerald-800 via-emerald-700 to-emerald-800 border border-emerald-500';
+                banner.className = 'rounded-3xl p-6 sm:p-10 text-white text-center bg-emerald-800 animate-fade-in';
                 banner.innerHTML = `
-                    <div class="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center text-3xl mx-auto mb-3"><i class="fa-solid fa-trophy text-gold-300"></i></div>
+                    <div class="w-16 h-16 rounded-2xl bg-white/15 flex items-center justify-center text-3xl mx-auto mb-4"><i class="fa-solid fa-trophy text-gold-300" aria-hidden="true"></i></div>
                     <h2 class="text-2xl sm:text-3xl font-bold font-heading mb-1">ยินดีด้วย! คุณ "สอบผ่าน" เกณฑ์ ก.พ.</h2>
                     <p class="text-emerald-100 text-sm sm:text-base">คุณทำคะแนนผ่านเกณฑ์ขั้นต่ำครบทั้ง 3 วิชา (คะแนนรวม ${totalCorrect}/${mockState.questions.length} ข้อ)</p>
                 `;
             } else {
-                banner.className = 'rounded-2xl p-6 sm:p-8 text-white shadow-xl text-center bg-gradient-to-r from-rose-900 via-rose-800 to-rose-900 border border-rose-600';
+                banner.className = 'rounded-3xl p-6 sm:p-10 text-white text-center bg-navy-900 animate-fade-in';
                 banner.innerHTML = `
-                    <div class="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center text-3xl mx-auto mb-3"><i class="fa-solid fa-circle-exclamation text-amber-300"></i></div>
+                    <div class="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center text-3xl mx-auto mb-4"><i class="fa-solid fa-circle-exclamation text-gold-300" aria-hidden="true"></i></div>
                     <h2 class="text-2xl sm:text-3xl font-bold font-heading mb-1">ผลการประเมิน: "ยังไม่ผ่านเกณฑ์"</h2>
-                    <p class="text-rose-100 text-sm sm:text-base">ตามระเบียบ ก.พ. ต้องผ่านเกณฑ์ครบทั้ง 3 วิชา ดูจุดที่ต้องเสริมด้านล่างแล้วไปลุยต่อครับ! (ได้รวม ${totalCorrect}/${mockState.questions.length} ข้อ)</p>
+                    <p class="text-navy-200 text-sm sm:text-base">ตามระเบียบ ก.พ. ต้องผ่านเกณฑ์ครบทั้ง 3 วิชา ดูจุดที่ต้องเสริมด้านล่างแล้วไปลุยต่อครับ! (ได้รวม ${totalCorrect}/${mockState.questions.length} ข้อ)</p>
                 `;
             }
 
             // Render Subject Breakdown Cards
             const cardsContainer = document.getElementById('mock-subject-cards');
             cardsContainer.innerHTML = Object.values(stats).map(s => `
-                <div class="glass-card rounded-2xl p-5 border-t-4 ${s.passed ? 'border-emerald-500' : 'border-rose-500'}">
+                <div class="glass-card rounded-2xl p-5 border-t-4 ${s.passed ? 'border-t-emerald-500' : 'border-t-rose-500'}">
                     <div class="flex justify-between items-start gap-2 mb-2">
                         <h4 class="font-heading font-bold text-navy-900 text-sm">${s.name}</h4>
                         <span class="px-2.5 py-0.5 rounded-full text-xs font-bold shrink-0 ${s.passed ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
@@ -2149,9 +2177,9 @@
                         </span>
                     </div>
                     <div class="text-2xl font-bold font-heading ${s.passed ? 'text-emerald-600' : 'text-rose-600'} my-2">
-                        ${s.percent}% <span class="text-xs font-normal text-slate-500">(${s.correct}/${s.total} ข้อ)</span>
+                        ${s.percent}% <span class="text-xs font-normal text-navy-500">(${s.correct}/${s.total} ข้อ)</span>
                     </div>
-                    <p class="text-xs text-slate-500">เกณฑ์ขั้นต่ำที่ต้องได้: <strong>${s.req}%</strong></p>
+                    <p class="text-xs text-navy-500">เกณฑ์ขั้นต่ำที่ต้องได้: <strong>${s.req}%</strong></p>
                 </div>
             `).join('');
 
@@ -2175,7 +2203,7 @@
                         <div class="text-xs space-y-1">
                             <p class="${isCorrect ? 'text-emerald-700' : 'text-rose-700'}"><strong>คำตอบของคุณ:</strong> ${userText}</p>
                             ${!isCorrect ? `<p class="text-emerald-800"><strong>เฉลยที่ถูกต้อง:</strong> ${thaiChoices[q.answer]} ${q.options[q.answer]}</p>` : ''}
-                            <p class="text-slate-600 pt-1 border-t border-slate-200/70 mt-1 whitespace-pre-line"><strong>วิธีคิด:</strong> ${q.explanation}</p>
+                            <p class="text-navy-600 pt-1 border-t border-line/70 mt-1 whitespace-pre-line"><strong>วิธีคิด:</strong> ${q.explanation}</p>
                             <button onclick="openAiChat('${q.id}', ${userAns === undefined ? 'undefined' : userAns})" class="mt-1 font-semibold text-navy-800 hover:underline"><i class="fa-solid fa-robot mr-1"></i>ถาม AI เกี่ยวกับข้อนี้</button>
                         </div>
                     </div>
@@ -2197,11 +2225,11 @@
                 const btn = document.getElementById(`cheat-tab-${t}`);
                 const content = document.getElementById(`cheat-content-${t}`);
                 if (t === tab) {
-                    btn.className = 'cheat-tab px-4 py-2.5 rounded-xl font-heading font-semibold text-sm bg-navy-900 text-white shadow';
+                    btn.setAttribute('aria-selected', 'true');
                     content.classList.remove('hidden');
                     content.classList.add('grid');
                 } else {
-                    btn.className = 'cheat-tab px-4 py-2.5 rounded-xl font-heading font-semibold text-sm bg-white text-navy-800 border border-slate-200 hover:bg-slate-50';
+                    btn.setAttribute('aria-selected', 'false');
                     content.classList.add('hidden');
                     content.classList.remove('grid');
                 }
@@ -2277,7 +2305,7 @@
         function renderAiMessages() {
             const box = document.getElementById('ai-messages');
             const msgs = loadAiChats()[aiChat.qId] || [];
-            box.innerHTML = msgs.length ? '' : '<p class="text-center text-xs text-slate-400 mt-6">AI เห็นโจทย์ เฉลย และคำตอบที่คุณเลือกแล้ว ถามต่อได้เลย</p>';
+            box.innerHTML = msgs.length ? '' : '<p class="text-center text-xs text-navy-400 mt-6">AI เห็นโจทย์ เฉลย และคำตอบที่คุณเลือกแล้ว ถามต่อได้เลย</p>';
 
             const bubble = (text, cls) => {
                 const div = document.createElement('div');
@@ -2286,10 +2314,10 @@
                 box.appendChild(div);
             };
             msgs.forEach(m => bubble(m.text,
-                m.role === 'user' ? 'ml-auto bg-navy-900 text-white' :
+                m.role === 'user' ? 'ml-auto bg-navy-900 text-white rounded-br-md' :
                 m.role === 'error' ? 'bg-rose-50 border border-rose-200 text-rose-800' :
-                'bg-white border border-slate-200 text-slate-800'));
-            if (aiPending[aiChat.qId]) bubble('กำลังคิด…', 'bg-white border border-slate-200 text-slate-400 animate-pulse');
+                'bg-white border border-line text-navy-900 rounded-bl-md'));
+            if (aiPending[aiChat.qId]) bubble('กำลังคิด…', 'bg-white border border-line text-navy-400 animate-pulse');
 
             document.getElementById('ai-send-btn').disabled = !!aiPending[aiChat.qId];
             renderMath(box);
@@ -2384,8 +2412,8 @@
         function showToast(message) {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
-            toast.className = 'bg-navy-900 text-white px-4 py-3 rounded-xl shadow-xl border-l-4 border-gold-500 text-xs sm:text-sm font-medium flex items-center space-x-2 transform transition-all duration-300 translate-y-2 opacity-0';
-            toast.innerHTML = `<i class="fa-solid fa-circle-info text-gold-400"></i><span>${message}</span>`;
+            toast.className = 'max-w-sm bg-navy-900 text-white px-4 py-3 rounded-2xl shadow-xl text-sm font-medium flex items-center gap-2.5 transform transition-all duration-200 translate-y-2 opacity-0';
+            toast.innerHTML = `<i class="fa-solid fa-circle-info text-gold-300" aria-hidden="true"></i><span>${message}</span>`;
             container.appendChild(toast);
 
             requestAnimationFrame(() => {
