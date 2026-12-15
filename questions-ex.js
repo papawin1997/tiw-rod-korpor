@@ -9659,5 +9659,3205 @@ const QUESTION_BANK_EX = [
   "answer": 0,
   "explanation": "หลักเกณฑ์เปรียบเทียบมาตรา 147 และมาตรา 151",
   "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-1",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "She usually ______ to work by bus, but today she is driving.",
+  "options": [
+   "go",
+   "gone",
+   "goes",
+   "going"
+  ],
+  "answer": 2,
+  "explanation": "\"usually\" บอกกิจวัตร ใช้ Present Simple ประธานเอกพจน์ (She) กริยาเติม -s → goes",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-2",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "The employees ______ the meeting when the manager arrived.",
+  "options": [
+   "were attending",
+   "will attend",
+   "are attending",
+   "have attended"
+  ],
+  "answer": 0,
+  "explanation": "เหตุการณ์ที่กำลังดำเนินอยู่ในอดีตแล้วมีอีกเหตุการณ์แทรก (when ... arrived) ใช้ Past Continuous → were attending",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-3",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "My brother ______ in Bangkok since 2018.",
+  "options": [
+   "has lived",
+   "lives",
+   "is living",
+   "lived"
+  ],
+  "answer": 0,
+  "explanation": "\"since 2018\" เริ่มในอดีตและยังต่อเนื่องถึงปัจจุบัน ใช้ Present Perfect → has lived",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-4",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "If it rains tomorrow, we ______ the outdoor activity.",
+  "options": [
+   "had postponed",
+   "would postpone",
+   "postponed",
+   "will postpone"
+  ],
+  "answer": 3,
+  "explanation": "If-clause แบบที่ 1 (If + Present Simple) ประโยคหลักใช้ will + V1 → will postpone",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-5",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "Neither the manager nor the employees ______ satisfied with the new policy.",
+  "options": [
+   "are",
+   "was",
+   "is",
+   "has been"
+  ],
+  "answer": 0,
+  "explanation": "Neither ... nor ... กริยาผันตามประธานตัวใกล้ (the employees พหูพจน์) → are",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-6",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "The documents must ______ before the deadline.",
+  "options": [
+   "be submitting",
+   "be submitted",
+   "submit",
+   "have submitted"
+  ],
+  "answer": 1,
+  "explanation": "เอกสารถูกส่ง ต้องเป็น Passive หลัง modal: must + be + V3 → be submitted",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-7",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "By the time we arrived at the station, the train ______.",
+  "options": [
+   "will leave",
+   "leaves",
+   "had left",
+   "has left"
+  ],
+  "answer": 2,
+  "explanation": "เหตุการณ์ที่เกิดก่อนอีกเหตุการณ์ในอดีต (By the time we arrived) ใช้ Past Perfect → had left",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-8",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "This is the most interesting book I ______.",
+  "options": [
+   "had ever reading",
+   "have ever readed",
+   "have ever read",
+   "am ever reading"
+  ],
+  "answer": 2,
+  "explanation": "โครงสร้าง the most ... + Present Perfect (I have ever + V3) และ read เป็นกริยาอปกติ V3 = read → have ever read",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-9",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "Each of the applicants ______ required to complete the form.",
+  "options": [
+   "have been",
+   "are",
+   "were",
+   "is"
+  ],
+  "answer": 3,
+  "explanation": "\"Each of + นามพหูพจน์\" ถือเป็นเอกพจน์ → is",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-10",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "I look forward to ______ from you soon.",
+  "options": [
+   "hearing",
+   "have heard",
+   "hear",
+   "be heard"
+  ],
+  "answer": 0,
+  "explanation": "look forward to ... (to เป็นบุพบท) ตามด้วย V-ing → hearing",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-11",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "The woman ______ works in the accounting department is my sister.",
+  "options": [
+   "whom",
+   "which",
+   "whose",
+   "who"
+  ],
+  "answer": 3,
+  "explanation": "relative pronoun แทนคนที่ทำหน้าที่ประธานของ works → who",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-12",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "If I ______ you, I would apply for that position.",
+  "options": [
+   "had been",
+   "am",
+   "were",
+   "will be"
+  ],
+  "answer": 2,
+  "explanation": "If-clause แบบที่ 2 (สมมติตรงข้ามปัจจุบัน) ใช้ were กับทุกประธาน → were",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-13",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "There isn't ______ information available about the new regulations.",
+  "options": [
+   "much",
+   "many",
+   "a few",
+   "several"
+  ],
+  "answer": 0,
+  "explanation": "information เป็นนามนับไม่ได้ ใช้ much ในประโยคปฏิเสธ → much",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-14",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "The report ______ by the committee yesterday.",
+  "options": [
+   "reviewed",
+   "was reviewed",
+   "has reviewed",
+   "is reviewing"
+  ],
+  "answer": 1,
+  "explanation": "รายงานถูกตรวจ + yesterday → Passive แบบอดีต was + V3 → was reviewed",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-15",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "He is responsible ______ maintaining the computer system.",
+  "options": [
+   "to",
+   "of",
+   "with",
+   "for"
+  ],
+  "answer": 3,
+  "explanation": "be responsible for (รับผิดชอบต่อ) → for",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-16",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "I would rather ______ at home than go out tonight.",
+  "options": [
+   "to stay",
+   "stay",
+   "staying",
+   "stayed"
+  ],
+  "answer": 1,
+  "explanation": "would rather + V1 (than + V1) → stay",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-17",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "The number of applicants ______ significantly since last year.",
+  "options": [
+   "has increased",
+   "are increasing",
+   "have increased",
+   "increase"
+  ],
+  "answer": 0,
+  "explanation": "\"The number of + นามพหูพจน์\" ถือเป็นเอกพจน์ และ since last year ใช้ Present Perfect → has increased",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-18",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "She asked me where I ______.",
+  "options": [
+   "did I live",
+   "was I living",
+   "do live",
+   "lived"
+  ],
+  "answer": 3,
+  "explanation": "Indirect question (คำถามทางอ้อม) เรียงแบบบอกเล่า ประธาน + กริยา และเลื่อน tense ตาม asked → lived",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-19",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "Despite ______ tired, he continued working.",
+  "options": [
+   "being",
+   "to be",
+   "be",
+   "been"
+  ],
+  "answer": 0,
+  "explanation": "Despite เป็นบุพบท ตามด้วยนามหรือ V-ing → being",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-20",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "You ______ smoke in this building. It is strictly prohibited.",
+  "options": [
+   "would not",
+   "need not",
+   "must not",
+   "might not"
+  ],
+  "answer": 2,
+  "explanation": "ห้ามเด็ดขาด (strictly prohibited) ใช้ must not → must not",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-21",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "The equipment in this office ______ very expensive.",
+  "options": [
+   "are",
+   "were",
+   "have been",
+   "is"
+  ],
+  "answer": 3,
+  "explanation": "equipment เป็นนามนับไม่ได้ ใช้กริยาเอกพจน์ → is",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-22",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "If she had studied harder, she ______ the examination.",
+  "options": [
+   "would pass",
+   "would have passed",
+   "will have passed",
+   "had passed"
+  ],
+  "answer": 1,
+  "explanation": "If-clause แบบที่ 3 (If + had + V3) ประโยคหลักใช้ would have + V3 → would have passed",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-23",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "The employee ______ computer was stolen reported the incident.",
+  "options": [
+   "whose",
+   "whom",
+   "who",
+   "which"
+  ],
+  "answer": 0,
+  "explanation": "แสดงความเป็นเจ้าของ (คอมพิวเตอร์ของพนักงาน) ใช้ whose + นาม → whose",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-24",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "We have not received the official announcement ______.",
+  "options": [
+   "already",
+   "yet",
+   "still",
+   "ever"
+  ],
+  "answer": 1,
+  "explanation": "ประโยคปฏิเสธ Present Perfect ท้ายประโยคใช้ yet (ยัง) → yet",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-25",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "Not only the director but also his assistants ______ present at the meeting yesterday.",
+  "options": [
+   "has been",
+   "was",
+   "is",
+   "were"
+  ],
+  "answer": 3,
+  "explanation": "Not only A but also B กริยาผันตาม B (his assistants พหูพจน์) + yesterday เป็นอดีต → were",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-26",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "The manager suggested ______ the meeting until next Monday.",
+  "options": [
+   "to postpone",
+   "postpone",
+   "postponing",
+   "postponed"
+  ],
+  "answer": 2,
+  "explanation": "suggest + V-ing → postponing",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-27",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "This problem is ______ complicated than we expected.",
+  "options": [
+   "more",
+   "most",
+   "much",
+   "very"
+  ],
+  "answer": 0,
+  "explanation": "ขั้นกว่า มี than ตามหลัง → more complicated → more",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-28",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "I have been working on this project ______ three months.",
+  "options": [
+   "for",
+   "during",
+   "since",
+   "from"
+  ],
+  "answer": 0,
+  "explanation": "บอกช่วงระยะเวลา (three months) ใช้ for → for",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-29",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "The new policy will come into effect ______ January 1.",
+  "options": [
+   "on",
+   "at",
+   "in",
+   "by"
+  ],
+  "answer": 0,
+  "explanation": "วันที่เฉพาะเจาะจง (January 1) ใช้ on → on",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-30",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "It is essential that every applicant ______ the required documents.",
+  "options": [
+   "submitted",
+   "submitting",
+   "submits",
+   "submit"
+  ],
+  "answer": 3,
+  "explanation": "It is essential that + ประธาน + V1 (Subjunctive ไม่ผันกริยา) → submit",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-31",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "The manager made the employee ______ the report.",
+  "options": [
+   "rewriting",
+   "to rewrite",
+   "rewrite",
+   "rewritten"
+  ],
+  "answer": 2,
+  "explanation": "make + กรรม + V1 (ไม่มี to) → rewrite",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-32",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "Hardly had the meeting started ______ the electricity went out.",
+  "options": [
+   "when",
+   "while",
+   "than",
+   "until"
+  ],
+  "answer": 0,
+  "explanation": "Hardly had ... when ... (ทันทีที่ ... ก็ ...) คู่กับ when → when",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-33",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "She is not accustomed to ______ under pressure.",
+  "options": [
+   "worked",
+   "work",
+   "working",
+   "have worked"
+  ],
+  "answer": 2,
+  "explanation": "be accustomed to (เคยชินกับ) to เป็นบุพบท ตามด้วย V-ing → working",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-34",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "A number of employees ______ requested additional training.",
+  "options": [
+   "was",
+   "has",
+   "is",
+   "have"
+  ],
+  "answer": 3,
+  "explanation": "\"A number of + นามพหูพจน์\" (หลาย ๆ) ถือเป็นพหูพจน์ → have",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-35",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "The new software allows users ______ information more efficiently.",
+  "options": [
+   "access",
+   "to access",
+   "accessing",
+   "accessed"
+  ],
+  "answer": 1,
+  "explanation": "allow + กรรม + to V1 → to access",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-36",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "I wish I ______ more time to prepare for the examination.",
+  "options": [
+   "have",
+   "had",
+   "will have",
+   "am having"
+  ],
+  "answer": 1,
+  "explanation": "wish สมมติตรงข้ามปัจจุบัน ใช้ Past Simple → had",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-37",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "The office is closed today, ______?",
+  "options": [
+   "doesn't it",
+   "does it",
+   "is it",
+   "isn't it"
+  ],
+  "answer": 3,
+  "explanation": "Tag question: ประโยคบอกเล่า is ใช้หางปฏิเสธ isn't it → isn't it",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-38",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "He speaks English ______ than his colleagues.",
+  "options": [
+   "fluent",
+   "more fluently",
+   "most fluently",
+   "more fluent"
+  ],
+  "answer": 1,
+  "explanation": "ขยายกริยา speaks ต้องใช้ adverb ขั้นกว่า (มี than) → more fluently",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-39",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "All employees are expected ______ the organization's regulations.",
+  "options": [
+   "follow",
+   "to follow",
+   "following",
+   "followed"
+  ],
+  "answer": 1,
+  "explanation": "be expected + to V1 → to follow",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-40",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "The project cannot be completed ______ we receive additional funding.",
+  "options": [
+   "although",
+   "because",
+   "unless",
+   "whereas"
+  ],
+  "answer": 2,
+  "explanation": "unless = if not (โครงการเสร็จไม่ได้ ถ้าไม่ได้งบเพิ่ม) → unless",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-41",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "There are ______ applicants this year than there were last year.",
+  "options": [
+   "little",
+   "much",
+   "less",
+   "fewer"
+  ],
+  "answer": 3,
+  "explanation": "applicants เป็นนามนับได้พหูพจน์ ขั้นกว่าใช้ fewer → fewer",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-42",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "By next December, she ______ at this company for ten years.",
+  "options": [
+   "had worked",
+   "will have worked",
+   "has worked",
+   "works"
+  ],
+  "answer": 1,
+  "explanation": "By next December + ระยะเวลาต่อเนื่องถึงอนาคต ใช้ Future Perfect → will have worked",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-43",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "The director, along with his assistants, ______ attending the conference.",
+  "options": [
+   "have been",
+   "are",
+   "is",
+   "were"
+  ],
+  "answer": 2,
+  "explanation": "A along with B กริยาผันตาม A (The director เอกพจน์) → is",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-44",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "The information ______ in this report is confidential.",
+  "options": [
+   "containing",
+   "contained",
+   "contains",
+   "has contained"
+  ],
+  "answer": 1,
+  "explanation": "ย่อ relative clause แบบ Passive (which is contained) → contained",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-45",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "She apologized ______ arriving late for the meeting.",
+  "options": [
+   "to",
+   "with",
+   "for",
+   "about"
+  ],
+  "answer": 2,
+  "explanation": "apologize for + V-ing (ขอโทษที่ ...) → for",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-46",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "No sooner had he arrived ______ the meeting began.",
+  "options": [
+   "when",
+   "then",
+   "while",
+   "than"
+  ],
+  "answer": 3,
+  "explanation": "No sooner had ... than ... (ทันทีที่ ... ก็ ...) → than",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-47",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "I had my computer ______ yesterday.",
+  "options": [
+   "repairing",
+   "repair",
+   "repaired",
+   "to repair"
+  ],
+  "answer": 2,
+  "explanation": "have + กรรม (สิ่งของ) + V3 (ให้คนอื่นทำให้) → repaired",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-48",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "The employee denied ______ confidential information.",
+  "options": [
+   "to disclose",
+   "disclose",
+   "disclosing",
+   "disclosed"
+  ],
+  "answer": 2,
+  "explanation": "deny + V-ing → disclosing",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-49",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "Mathematics ______ one of the most important subjects in this examination.",
+  "options": [
+   "is",
+   "are",
+   "have been",
+   "were"
+  ],
+  "answer": 0,
+  "explanation": "ชื่อวิชาที่ลงท้าย -s (Mathematics) ถือเป็นเอกพจน์ → is",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-50",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "Although the task was difficult, the team ______ to complete it on time yesterday.",
+  "options": [
+   "manages",
+   "has managed",
+   "will manage",
+   "managed"
+  ],
+  "answer": 3,
+  "explanation": "มี yesterday เป็นเหตุการณ์ในอดีต ใช้ Past Simple → managed",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-51",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "The government has introduced new measures in order ______ public services.",
+  "options": [
+   "improve",
+   "improving",
+   "to improve",
+   "improved"
+  ],
+  "answer": 2,
+  "explanation": "in order + to V1 (เพื่อที่จะ) → to improve",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-52",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "Neither of the two proposals ______ acceptable to the director at present.",
+  "options": [
+   "have been",
+   "are",
+   "were",
+   "is"
+  ],
+  "answer": 3,
+  "explanation": "\"Neither of + นามพหูพจน์\" ถือเป็นเอกพจน์ + at present เป็นปัจจุบัน → is",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-53",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "She would have attended the conference if she ______ about it earlier.",
+  "options": [
+   "has known",
+   "knew",
+   "had known",
+   "would know"
+  ],
+  "answer": 2,
+  "explanation": "If-clause แบบที่ 3 ประโยคหลัก would have + V3 ฝั่ง If ใช้ had + V3 → had known",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-54",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "The man to ______ you were speaking is our new supervisor.",
+  "options": [
+   "whom",
+   "whose",
+   "who",
+   "which"
+  ],
+  "answer": 0,
+  "explanation": "หลังบุพบท (to) ใช้ relative pronoun รูปกรรม whom → whom",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-55",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "I prefer working independently ______ working in a large group.",
+  "options": [
+   "rather",
+   "from",
+   "than",
+   "to"
+  ],
+  "answer": 3,
+  "explanation": "prefer A to B (ชอบ A มากกว่า B) → to",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-56",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "The committee recommended that the regulation ______ revised.",
+  "options": [
+   "be",
+   "was",
+   "is",
+   "being"
+  ],
+  "answer": 0,
+  "explanation": "recommend that + ประธาน + V1 (Subjunctive) Passive จึงเป็น be + V3 → be",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-57",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "You had better ______ the application form carefully.",
+  "options": [
+   "read",
+   "to read",
+   "reading",
+   "have reading"
+  ],
+  "answer": 0,
+  "explanation": "had better + V1 → read",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-58",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "The conference was canceled ______ the severe weather conditions.",
+  "options": [
+   "although",
+   "because",
+   "because of",
+   "even though"
+  ],
+  "answer": 2,
+  "explanation": "หลังช่องว่างเป็นนามวลี (the severe weather conditions) ใช้บุพบท because of → because of",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-59",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "When I called him last night, he ______ dinner with his family.",
+  "options": [
+   "has",
+   "has had",
+   "was having",
+   "will have"
+  ],
+  "answer": 2,
+  "explanation": "เหตุการณ์ที่กำลังดำเนินอยู่ ณ เวลาหนึ่งในอดีต (When I called) ใช้ Past Continuous → was having",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-60",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "Everyone in the department ______ completed the training course.",
+  "options": [
+   "have",
+   "were",
+   "are",
+   "has"
+  ],
+  "answer": 3,
+  "explanation": "Everyone ถือเป็นเอกพจน์ → has",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-61",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "The more you practice, ______ you become.",
+  "options": [
+   "the confident",
+   "more confident",
+   "the more confident",
+   "the most confident"
+  ],
+  "answer": 2,
+  "explanation": "โครงสร้าง The + ขั้นกว่า ..., the + ขั้นกว่า ... (ยิ่ง ... ยิ่ง ...) → the more confident",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-62",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "He used to ______ to work every morning.",
+  "options": [
+   "walking",
+   "walk",
+   "walked",
+   "walks"
+  ],
+  "answer": 1,
+  "explanation": "used to + V1 (เคย ... เป็นประจำในอดีต) → walk",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-63",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "I am not sure whether the documents ______ yet.",
+  "options": [
+   "were delivering",
+   "have delivered",
+   "are delivering",
+   "have been delivered"
+  ],
+  "answer": 3,
+  "explanation": "เอกสารถูกส่ง (Passive) + yet ใช้ Present Perfect Passive → have been delivered",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-64",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "She is capable ______ handling difficult situations.",
+  "options": [
+   "to",
+   "for",
+   "of",
+   "with"
+  ],
+  "answer": 2,
+  "explanation": "be capable of + V-ing (สามารถ) → of",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-65",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "If water reaches 100 degrees Celsius at standard atmospheric pressure, it ______.",
+  "options": [
+   "would boil",
+   "had boiled",
+   "boils",
+   "would have boiled"
+  ],
+  "answer": 2,
+  "explanation": "ความจริงทางวิทยาศาสตร์ ใช้ If-clause แบบที่ 0 (Present Simple ทั้งสองฝั่ง) → boils",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-66",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "The police ______ investigating the incident at the moment.",
+  "options": [
+   "are",
+   "has been",
+   "is",
+   "was"
+  ],
+  "answer": 0,
+  "explanation": "police ใช้กับกริยาพหูพจน์เสมอ → are",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-67",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "He was too tired ______ working.",
+  "options": [
+   "continued",
+   "continuing",
+   "continue",
+   "to continue"
+  ],
+  "answer": 3,
+  "explanation": "too + adj + to V1 (เกินกว่าจะ ...) → to continue",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-68",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "The meeting, ______ was scheduled for Monday, has been postponed.",
+  "options": [
+   "which",
+   "whom",
+   "who",
+   "that"
+  ],
+  "answer": 0,
+  "explanation": "non-defining relative clause (มีเครื่องหมาย ,) แทนสิ่งของต้องใช้ which ห้ามใช้ that → which",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-69",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "She has difficulty ______ technical documents in English.",
+  "options": [
+   "understanding",
+   "understand",
+   "to understand",
+   "understood"
+  ],
+  "answer": 0,
+  "explanation": "have difficulty (in) + V-ing → understanding",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-70",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "We must finish the assignment ______ Friday at the latest.",
+  "options": [
+   "since",
+   "by",
+   "until",
+   "during"
+  ],
+  "answer": 1,
+  "explanation": "by + เวลา = ภายใน/ไม่เกิน (at the latest) → by",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-71",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "Not until the meeting ended ______ the importance of the issue.",
+  "options": [
+   "he realized",
+   "did he realize",
+   "he did realize",
+   "had he realize"
+  ],
+  "answer": 1,
+  "explanation": "Not until ... ขึ้นต้นประโยค ประโยคหลักต้องสลับแบบคำถาม (Inversion) → did he realize",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-72",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "The manager asked the employees ______ their personal information.",
+  "options": [
+   "update",
+   "updated",
+   "updating",
+   "to update"
+  ],
+  "answer": 3,
+  "explanation": "ask + กรรม + to V1 (ขอให้ ...) → to update",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-73",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "Both the director and the deputy director ______ attending the meeting.",
+  "options": [
+   "was",
+   "is",
+   "are",
+   "has been"
+  ],
+  "answer": 2,
+  "explanation": "Both A and B ถือเป็นพหูพจน์ → are",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-74",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "She wishes she ______ the opportunity last year.",
+  "options": [
+   "had taken",
+   "takes",
+   "has taken",
+   "will take"
+  ],
+  "answer": 0,
+  "explanation": "wish เสียดายเรื่องในอดีต (last year) ใช้ Past Perfect → had taken",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-75",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "The government is committed to ______ the quality of public services.",
+  "options": [
+   "improve",
+   "improved",
+   "have improved",
+   "improving"
+  ],
+  "answer": 3,
+  "explanation": "be committed to (มุ่งมั่นที่จะ) to เป็นบุพบท ตามด้วย V-ing → improving",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-76",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "There is ______ evidence to support the claim, so further investigation is necessary.",
+  "options": [
+   "a few",
+   "few",
+   "little",
+   "many"
+  ],
+  "answer": 2,
+  "explanation": "evidence นับไม่ได้ และความหมายเชิงลบ (มีหลักฐานน้อยจึงต้องสืบต่อ) ใช้ little → little",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-77",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "The applicant is qualified enough ______ the position.",
+  "options": [
+   "handle",
+   "to handle",
+   "handling",
+   "handled"
+  ],
+  "answer": 1,
+  "explanation": "adj + enough + to V1 → to handle",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-78",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "Had I known about the problem, I ______ you immediately.",
+  "options": [
+   "would inform",
+   "will inform",
+   "would have informed",
+   "had informed"
+  ],
+  "answer": 2,
+  "explanation": "Had I known = If I had known (If-clause แบบที่ 3 ละ if) ประโยคหลัก would have + V3 → would have informed",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-79",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "The scissors ______ on the desk next to the computer.",
+  "options": [
+   "has been",
+   "are",
+   "is",
+   "was"
+  ],
+  "answer": 1,
+  "explanation": "scissors เป็นนามพหูพจน์เสมอ → are",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-80",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "Please let me know as soon as he ______.",
+  "options": [
+   "would arrive",
+   "had arrived",
+   "will arrive",
+   "arrives"
+  ],
+  "answer": 3,
+  "explanation": "Time clause (as soon as) ใช้ Present Simple แทนอนาคต → arrives",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-81",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "The woman ______ at the reception desk is our new colleague.",
+  "options": [
+   "stood",
+   "standing",
+   "stands",
+   "has stood"
+  ],
+  "answer": 1,
+  "explanation": "ย่อ relative clause แบบ Active (who is standing) ใช้ V-ing → standing",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-82",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "My supervisor advised me ______ more attention to details.",
+  "options": [
+   "to pay",
+   "paying",
+   "pay",
+   "paid"
+  ],
+  "answer": 0,
+  "explanation": "advise + กรรม + to V1 → to pay",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-83",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "It has been five years since he ______ this organization.",
+  "options": [
+   "has joined",
+   "joins",
+   "joined",
+   "had joined"
+  ],
+  "answer": 2,
+  "explanation": "It has been ... since + Past Simple → joined",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-84",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "The new system is not as efficient ______ the previous one.",
+  "options": [
+   "that",
+   "than",
+   "like",
+   "as"
+  ],
+  "answer": 3,
+  "explanation": "as + adj + as (เปรียบเทียบเท่ากัน) → as",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-85",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "Under no circumstances ______ confidential information without permission.",
+  "options": [
+   "should employees disclose",
+   "employees disclose should",
+   "employees should disclose",
+   "should disclose employees"
+  ],
+  "answer": 0,
+  "explanation": "Under no circumstances ขึ้นต้นประโยค ต้องสลับแบบคำถาม (Inversion) → should employees disclose",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-86",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "The documents need ______ before they can be approved.",
+  "options": [
+   "to review",
+   "reviewed",
+   "reviewing",
+   "review"
+  ],
+  "answer": 2,
+  "explanation": "need + V-ing มีความหมายเชิง Passive (ต้องได้รับการตรวจ) = need to be reviewed → reviewing",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-87",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "She is one of the employees who ______ received special recognition.",
+  "options": [
+   "have",
+   "has",
+   "is",
+   "was"
+  ],
+  "answer": 0,
+  "explanation": "one of the employees who ... กริยาใน who-clause ผันตาม employees (พหูพจน์) → have",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-88",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "He speaks as if he ______ everything, although he actually knows very little.",
+  "options": [
+   "knows",
+   "has known",
+   "will know",
+   "knew"
+  ],
+  "answer": 3,
+  "explanation": "as if สมมติตรงข้ามความจริงปัจจุบัน ใช้ Past Simple → knew",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-89",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "The organization aims ______ more efficient services to the public.",
+  "options": [
+   "to provide",
+   "provide",
+   "providing",
+   "provided"
+  ],
+  "answer": 0,
+  "explanation": "aim + to V1 (มุ่งที่จะ) → to provide",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-90",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "Little ______ that his decision would affect the entire organization.",
+  "options": [
+   "he did know",
+   "he knew",
+   "did he know",
+   "was he know"
+  ],
+  "answer": 2,
+  "explanation": "Little ขึ้นต้นประโยค (เชิงปฏิเสธ) ต้องสลับแบบคำถาม (Inversion) → did he know",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-91",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "The news about the new regulations ______ surprising to everyone yesterday.",
+  "options": [
+   "have been",
+   "are",
+   "were",
+   "was"
+  ],
+  "answer": 3,
+  "explanation": "news เป็นนามนับไม่ได้ (เอกพจน์) + yesterday เป็นอดีต → was",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-92",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "I regret ______ you that your application has been unsuccessful.",
+  "options": [
+   "informed",
+   "to inform",
+   "inform",
+   "to informing"
+  ],
+  "answer": 1,
+  "explanation": "regret + to V1 = เสียใจที่ต้องแจ้ง (เรื่องที่กำลังจะบอก) → to inform",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-93",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "The report should ______ before the meeting yesterday.",
+  "options": [
+   "be submitting",
+   "have submitted",
+   "have been submitted",
+   "have been submitting"
+  ],
+  "answer": 2,
+  "explanation": "should have + V3 = ควรจะทำแต่ไม่ได้ทำในอดีต รายงานถูกส่งจึงเป็น Passive → have been submitted",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-94",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "She had her assistant ______ all the necessary documents.",
+  "options": [
+   "prepare",
+   "prepared",
+   "to prepare",
+   "preparing"
+  ],
+  "answer": 0,
+  "explanation": "have + กรรม (คน) + V1 (ให้ใครทำ) → prepare",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-95",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "He is interested not only in developing new software but also in ______ existing systems.",
+  "options": [
+   "improved",
+   "improve",
+   "to improve",
+   "improving"
+  ],
+  "answer": 3,
+  "explanation": "not only ... but also ... ต้องขนานกัน (in developing / in improving) → improving",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-96",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "Were I in your position, I ______ the offer.",
+  "options": [
+   "will accept",
+   "had accepted",
+   "would accept",
+   "would have accepted"
+  ],
+  "answer": 2,
+  "explanation": "Were I = If I were (If-clause แบบที่ 2 ละ if) ประโยคหลัก would + V1 → would accept",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-97",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "The supervisor insisted that the employee ______ on time every day.",
+  "options": [
+   "arrive",
+   "arrives",
+   "arrived",
+   "arriving"
+  ],
+  "answer": 0,
+  "explanation": "insist that + ประธาน + V1 (Subjunctive ไม่ผันกริยา) → arrive",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-98",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "Only after reviewing all the documents ______ the final decision yesterday.",
+  "options": [
+   "the committee made",
+   "did the committee make",
+   "the committee did make",
+   "did the committee made"
+  ],
+  "answer": 1,
+  "explanation": "Only after ... ขึ้นต้นประโยค ต้องสลับแบบคำถาม: did + ประธาน + V1 → did the committee make",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-99",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "The instructions were so complicated that ______ applicants could understand them.",
+  "options": [
+   "little",
+   "much",
+   "a little",
+   "few"
+  ],
+  "answer": 3,
+  "explanation": "applicants เป็นนามนับได้ และความหมายเชิงลบ (แทบไม่มีใครเข้าใจ) ใช้ few → few",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_english-100",
+  "category": "english",
+  "categoryName": "วิชาภาษาอังกฤษ",
+  "subtopic": "Grammar & Structure",
+  "question": "By the time the new regulations take effect next month, all employees ______ the required training.",
+  "options": [
+   "had completed",
+   "will have completed",
+   "completed",
+   "have completed"
+  ],
+  "answer": 1,
+  "explanation": "By the time + Present Simple (อนาคต) ประโยคหลักใช้ Future Perfect → will have completed",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-1",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "8, 6, 70, 9, 8, 89, 10, 10, 110, 11, 12, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "124",
+   "133",
+   "139",
+   "136"
+  ],
+  "answer": 1,
+  "explanation": "แบ่งเป็นกลุ่มละ 3 ตัว ตัวที่ 3 = ตัวแรกยกกำลังสอง + ตัวที่สอง ($8^2+6=70,\\ 9^2+8=89,\\ 10^2+10=110 \\rightarrow 11^2+12=133$)",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-2",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "$\\frac{5}{8}$, $\\frac{7}{12}$, $\\frac{9}{24}$, $\\frac{11}{44}$, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "$\\frac{14}{72}$",
+   "$\\frac{15}{72}$",
+   "$\\frac{13}{74}$",
+   "$\\frac{13}{72}$"
+  ],
+  "answer": 3,
+  "explanation": "เศษบวกทีละ 2 ($5,7,9,11 \\rightarrow 13$) ส่วนผลต่าง $+4,+12,+20$ (เพิ่มทีละ 8) จึงต่อด้วย $+28$: $44+28=72 \\rightarrow \\frac{13}{72}$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-3",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "$\\frac{3}{5}$, $\\frac{6}{10}$, $\\frac{9}{25}$, $\\frac{12}{50}$, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "$\\frac{15}{85}$",
+   "$\\frac{15}{87}$",
+   "$\\frac{17}{85}$",
+   "$\\frac{16}{85}$"
+  ],
+  "answer": 0,
+  "explanation": "เศษบวกทีละ 3 ($\\rightarrow 15$) ส่วนผลต่าง $+5,+15,+25$ จึงต่อด้วย $+35$: $50+35=85 \\rightarrow \\frac{15}{85}$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-4",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "20, 27, 41, 62, 90, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "121",
+   "129",
+   "125",
+   "123"
+  ],
+  "answer": 2,
+  "explanation": "ผลต่าง $+7,+14,+21,+28$ (เพิ่มทีละ 7) ถัดไป $+35$: $90+35=125$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-5",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "8, 64, 216, 512, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "1,064",
+   "904",
+   "1,000",
+   "936"
+  ],
+  "answer": 2,
+  "explanation": "เลขคู่ยกกำลังสาม $2^3, 4^3, 6^3, 8^3 \\rightarrow 10^3=1000$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-6",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "2, 9, 23, 48, 88, 147, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "241",
+   "223",
+   "217",
+   "229"
+  ],
+  "answer": 3,
+  "explanation": "ผลต่างชั้นแรก $7,14,25,40,59$ ผลต่างชั้นสอง $7,11,15,19$ (เพิ่มทีละ 4) ถัดไป $23$: $59+23=82,\\ 147+82=229$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-7",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "21, 23, 30, 45, 71, 111, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "156",
+   "168",
+   "172",
+   "164"
+  ],
+  "answer": 1,
+  "explanation": "ผลต่างชั้นแรก $2,7,15,26,40$ ผลต่างชั้นสอง $5,8,11,14$ (เพิ่มทีละ 3) ถัดไป $17$: $40+17=57,\\ 111+57=168$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-8",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "20, 56, 110, 182, 272, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "400",
+   "360",
+   "380",
+   "370"
+  ],
+  "answer": 2,
+  "explanation": "ผลต่าง $36,54,72,90$ (เพิ่มทีละ 18) ถัดไป $108$: $272+108=380$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-9",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "-14, -6, 8, 28, 54, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "77",
+   "89",
+   "95",
+   "86"
+  ],
+  "answer": 3,
+  "explanation": "ผลต่าง $8,14,20,26$ (เพิ่มทีละ 6) ถัดไป $32$: $54+32=86$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-10",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "4, 8, 1, 2, -5, -10, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "-20",
+   "-14",
+   "-17",
+   "-15"
+  ],
+  "answer": 2,
+  "explanation": "สลับ คูณ 2 กับ ลบ 7 ($4\\times2=8,\\ 8-7=1,\\ 1\\times2=2,\\ 2-7=-5,\\ -5\\times2=-10$) ถัดไปลบ 7: $-10-7=-17$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-11",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "13, 43, 15, 44, 17, 46, 19, 50, 21, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "52",
+   "64",
+   "62",
+   "58"
+  ],
+  "answer": 3,
+  "explanation": "อนุกรมซ้อน 2 ชุด ตัวที่ต้องหาอยู่ชุดตำแหน่งคู่ $43,44,46,50$ ผลต่าง $+1,+2,+4$ (คูณ 2) ถัดไป $+8$: $50+8=58$ (ชุดตำแหน่งคี่ $13,15,17,19,21$)",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-12",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "11, 3, 33, 12, 6, 72, 13, 9, 117, 14, 12, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "180",
+   "176",
+   "164",
+   "168"
+  ],
+  "answer": 3,
+  "explanation": "แบ่งกลุ่มละ 3 ตัว ตัวที่ 3 = ตัวแรก × ตัวที่สอง ($11\\times3=33,\\ 12\\times6=72,\\ 13\\times9=117 \\rightarrow 14\\times12=168$)",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-13",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "3, 3, 9, 7, 6, 42, 11, 9, 99, 15, 12, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "173",
+   "159",
+   "180",
+   "166"
+  ],
+  "answer": 2,
+  "explanation": "แบ่งกลุ่มละ 3 ตัว ตัวที่ 3 = ตัวแรก × ตัวที่สอง ($3\\times3=9,\\ 7\\times6=42,\\ 11\\times9=99 \\rightarrow 15\\times12=180$)",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-14",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "$\\frac{1}{7}$, $\\frac{2}{14}$, $\\frac{5}{28}$, $\\frac{10}{56}$, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "$\\frac{18}{112}$",
+   "$\\frac{17}{112}$",
+   "$\\frac{19}{112}$",
+   "$\\frac{17}{114}$"
+  ],
+  "answer": 1,
+  "explanation": "เศษ $1,2,5,10$ ผลต่าง $+1,+3,+5$ ถัดไป $+7 \\rightarrow 17$ ส่วนคูณ 2 ทุกครั้ง $56\\times2=112 \\rightarrow \\frac{17}{112}$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-15",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "7, 11, 43, 151, 407, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "985",
+   "907",
+   "1,024",
+   "790"
+  ],
+  "answer": 1,
+  "explanation": "ผลต่าง $4,32,108,256 = 4\\times1^3,\\ 4\\times2^3,\\ 4\\times3^3,\\ 4\\times4^3$ ถัดไป $4\\times5^3=500$: $407+500=907$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-16",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "30, 56, 90, 132, 182, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "244",
+   "240",
+   "228",
+   "236"
+  ],
+  "answer": 1,
+  "explanation": "ผลต่าง $26,34,42,50$ (เพิ่มทีละ 8) ถัดไป $58$: $182+58=240$ (หรือมองเป็น $5\\times6, 7\\times8, 9\\times10, 11\\times12, 13\\times14 \\rightarrow 15\\times16=240$)",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-17",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "4, 11, 25, 46, 74, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "100",
+   "112",
+   "109",
+   "103"
+  ],
+  "answer": 2,
+  "explanation": "ผลต่าง $+7,+14,+21,+28$ ถัดไป $+35$: $74+35=109$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-18",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "16, 4, 36, 64, 196, 484, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "1,296",
+   "1,198",
+   "1,345",
+   "1,443"
+  ],
+  "answer": 0,
+  "explanation": "ถอดรากที่สองได้ $4,2,6,8,14,22$ แต่ละตัว = ผลบวกสองตัวก่อนหน้า ถัดไป $14+22=36 \\rightarrow 36^2=1296$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-19",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "17, 26, 37, 50, 65, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "90",
+   "82",
+   "94",
+   "86"
+  ],
+  "answer": 1,
+  "explanation": "เลขยกกำลังสองบวก 1 ($4^2+1, 5^2+1, 6^2+1, 7^2+1, 8^2+1$) ถัดไป $9^2+1=82$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-20",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "36864, 18432, 4608, 2304, 576, 288, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "72",
+   "69",
+   "70",
+   "71"
+  ],
+  "answer": 0,
+  "explanation": "สลับ หาร 2 กับ หาร 4 ($36864\\div2=18432,\\ \\div4=4608,\\ \\div2=2304,\\ \\div4=576,\\ \\div2=288$) ถัดไปหาร 4: $288\\div4=72$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-21",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "$\\frac{3}{3}$, $\\frac{4}{6}$, $\\frac{7}{12}$, $\\frac{12}{24}$, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "$\\frac{19}{48}$",
+   "$\\frac{21}{48}$",
+   "$\\frac{20}{48}$",
+   "$\\frac{19}{50}$"
+  ],
+  "answer": 0,
+  "explanation": "เศษ $3,4,7,12$ ผลต่าง $+1,+3,+5$ ถัดไป $+7 \\rightarrow 19$ ส่วนคูณ 2 $\\rightarrow 48$ ได้ $\\frac{19}{48}$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-22",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "$\\frac{5}{3}$, $\\frac{6}{6}$, $\\frac{9}{12}$, $\\frac{14}{24}$, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "$\\frac{21}{48}$",
+   "$\\frac{22}{48}$",
+   "$\\frac{23}{48}$",
+   "$\\frac{21}{50}$"
+  ],
+  "answer": 0,
+  "explanation": "เศษ $5,6,9,14$ ผลต่าง $+1,+3,+5$ ถัดไป $+7 \\rightarrow 21$ ส่วนคูณ 2 $\\rightarrow 48$ ได้ $\\frac{21}{48}$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-23",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "4, 28, 32, 224, 228, 1596, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "1,668",
+   "1,498",
+   "1,600",
+   "1,634"
+  ],
+  "answer": 2,
+  "explanation": "สลับ คูณ 7 กับ บวก 4 ($4\\times7=28,\\ +4=32,\\ \\times7=224,\\ +4=228,\\ \\times7=1596$) ถัดไปบวก 4: $1600$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-24",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "12, 16, 32, 68, 132, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "232",
+   "240",
+   "224",
+   "216"
+  ],
+  "answer": 0,
+  "explanation": "ผลต่าง $4,16,36,64 = 2^2,4^2,6^2,8^2$ ถัดไป $10^2=100$: $132+100=232$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-25",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "9, 50, 14, 51, 29, 53, 54, 57, 89, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "63",
+   "68",
+   "65",
+   "67"
+  ],
+  "answer": 2,
+  "explanation": "อนุกรมซ้อน 2 ชุด ตัวที่ต้องหาอยู่ชุดตำแหน่งคู่ $50,51,53,57$ ผลต่าง $+1,+2,+4$ ถัดไป $+8$: $57+8=65$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-26",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "12, 49, 15, 50, 24, 52, 39, 56, 60, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "68",
+   "60",
+   "64",
+   "58"
+  ],
+  "answer": 2,
+  "explanation": "อนุกรมซ้อน 2 ชุด ตัวที่ต้องหาอยู่ชุดตำแหน่งคู่ $49,50,52,56$ ผลต่าง $+1,+2,+4$ ถัดไป $+8$: $56+8=64$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-27",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "1708, 574, 196, 70, 28, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "16",
+   "14",
+   "12",
+   "17"
+  ],
+  "answer": 1,
+  "explanation": "มองย้อนกลับ: ตัวหลัง × 3 − 14 = ตัวหน้า ($28\\times3-14=70,\\ 70\\times3-14=196, \\dots$) ดังนั้นตัวถัดไป $= (28+14)\\div3 = 14$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-28",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "9, 13, 45, 153, 409, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "981",
+   "837",
+   "933",
+   "909"
+  ],
+  "answer": 3,
+  "explanation": "ผลต่าง $4,32,108,256 = 4\\times1^3, 4\\times2^3, 4\\times3^3, 4\\times4^3$ ถัดไป $4\\times5^3=500$: $409+500=909$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-29",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "22, 24, 27, 36, 56, 92, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "128",
+   "135",
+   "149",
+   "170"
+  ],
+  "answer": 2,
+  "explanation": "ผลต่างชั้นแรก $2,3,9,20,36$ ผลต่างชั้นสอง $1,6,11,16$ (เพิ่มทีละ 5) ถัดไป $21$: $36+21=57,\\ 92+57=149$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-30",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "5, 15, 36, 79, 166, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "354",
+   "328",
+   "367",
+   "341"
+  ],
+  "answer": 3,
+  "explanation": "คูณ 2 แล้วบวกเลขที่เพิ่มขึ้นทีละ 1 ($5\\times2+5=15,\\ 15\\times2+6=36,\\ 36\\times2+7=79,\\ 79\\times2+8=166$) ถัดไป $166\\times2+9=341$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-31",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "$\\frac{2}{11}$, $\\frac{3}{16}$, $\\frac{4}{31}$, $\\frac{5}{56}$, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "$\\frac{8}{91}$",
+   "$\\frac{6}{93}$",
+   "$\\frac{7}{91}$",
+   "$\\frac{6}{91}$"
+  ],
+  "answer": 3,
+  "explanation": "เศษบวกทีละ 1 $\\rightarrow 6$ ส่วน $11,16,31,56$ ผลต่าง $+5,+15,+25$ ถัดไป $+35 \\rightarrow 91$ ได้ $\\frac{6}{91}$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-32",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "8, 8, 72, 11, 10, 131, 14, 12, 208, 17, 14, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "331",
+   "303",
+   "345",
+   "275"
+  ],
+  "answer": 1,
+  "explanation": "แบ่งกลุ่มละ 3 ตัว ตัวที่ 3 = ตัวแรกยกกำลังสอง + ตัวที่สอง ($8^2+8=72,\\ 11^2+10=131,\\ 14^2+12=208 \\rightarrow 17^2+14=303$)",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-33",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "30, 31, 39, 54, 76, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "100",
+   "105",
+   "95",
+   "90"
+  ],
+  "answer": 1,
+  "explanation": "ผลต่าง $1,8,15,22$ (เพิ่มทีละ 7) ถัดไป $29$: $76+29=105$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-34",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "9, 14, 20, 28, 40, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "60",
+   "54",
+   "66",
+   "51"
+  ],
+  "answer": 0,
+  "explanation": "ผลต่าง $5,6,8,12$ ผลต่างชั้นสอง $+1,+2,+4$ (คูณ 2) ถัดไป $+8 \\rightarrow 20$: $40+20=60$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-35",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "1, 50, 9, 44, 17, 38, 25, 32, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "33",
+   "31",
+   "35",
+   "32"
+  ],
+  "answer": 0,
+  "explanation": "อนุกรมซ้อน 2 ชุด ตัวที่ต้องหาอยู่ชุดตำแหน่งคี่ $1,9,17,25$ (บวกทีละ 8) ถัดไป $33$ (ชุดคู่ $50,44,38,32$ ลดทีละ 6)",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-36",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "11, 16, 36, 81, 161, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "307",
+   "286",
+   "272",
+   "300"
+  ],
+  "answer": 1,
+  "explanation": "ผลต่าง $5,20,45,80 = 5\\times1^2, 5\\times2^2, 5\\times3^2, 5\\times4^2$ ถัดไป $5\\times5^2=125$: $161+125=286$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-37",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "8, 9, 19, 58, 233, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "1,112",
+   "1,139",
+   "1,166",
+   "1,193"
+  ],
+  "answer": 2,
+  "explanation": "คูณด้วยเลขที่เพิ่มทีละ 1 แล้วบวก 1 ($8\\times1+1=9,\\ 9\\times2+1=19,\\ 19\\times3+1=58,\\ 58\\times4+1=233$) ถัดไป $233\\times5+1=1166$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-38",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "7, 2, 14, 10, 7, 70, 13, 12, 156, 16, 17, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "267",
+   "287",
+   "282",
+   "272"
+  ],
+  "answer": 3,
+  "explanation": "แบ่งกลุ่มละ 3 ตัว ตัวที่ 3 = ตัวแรก × ตัวที่สอง ($7\\times2=14,\\ 10\\times7=70,\\ 13\\times12=156 \\rightarrow 16\\times17=272$)",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-39",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "6, 12, 18, 36, 42, 84, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "90",
+   "86",
+   "98",
+   "82"
+  ],
+  "answer": 0,
+  "explanation": "สลับ คูณ 2 กับ บวก 6 ($6\\times2=12,\\ +6=18,\\ \\times2=36,\\ +6=42,\\ \\times2=84$) ถัดไปบวก 6: $90$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-40",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "120, 338, 724, 1326, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "2,350",
+   "2,271",
+   "2,192",
+   "1,955"
+  ],
+  "answer": 2,
+  "explanation": "เลขคี่ยกกำลังสามลบ 5 ($5^3-5=120,\\ 7^3-5=338,\\ 9^3-5=724,\\ 11^3-5=1326$) ถัดไป $13^3-5=2197-5=2192$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-41",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "0.8, 0.9, 1.1, 1.4, 1.8, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "2.4",
+   "2.6",
+   "2.3",
+   "2.1"
+  ],
+  "answer": 2,
+  "explanation": "ผลต่าง $0.1, 0.2, 0.3, 0.4$ ถัดไป $0.5$: $1.8+0.5=2.3$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-42",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "3, 43, 8, 38, 13, 33, 18, 28, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "25",
+   "22",
+   "23",
+   "20"
+  ],
+  "answer": 2,
+  "explanation": "อนุกรมซ้อน 2 ชุด ตัวที่ต้องหาอยู่ชุดตำแหน่งคี่ $3,8,13,18$ (บวกทีละ 5) ถัดไป $23$ (ชุดคู่ $43,38,33,28$ ลดทีละ 5)",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-43",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "0.5, 0.6, 0.8, 1.1, 1.5, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "2.3",
+   "1.8",
+   "2.0",
+   "2.1"
+  ],
+  "answer": 2,
+  "explanation": "ผลต่าง $0.1, 0.2, 0.3, 0.4$ ถัดไป $0.5$: $1.5+0.5=2.0$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-44",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "6, 12, 36, 90, 186, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "308",
+   "336",
+   "350",
+   "294"
+  ],
+  "answer": 1,
+  "explanation": "ผลต่าง $6,24,54,96 = 6\\times1^2, 6\\times2^2, 6\\times3^2, 6\\times4^2$ ถัดไป $6\\times5^2=150$: $186+150=336$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-45",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "1, 3, 4, 7, 11, 18, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "30",
+   "32",
+   "31",
+   "29"
+  ],
+  "answer": 3,
+  "explanation": "แต่ละตัว = ผลบวกสองตัวก่อนหน้า (แบบฟีโบนัชชี) $11+18=29$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-46",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "4, 25, 49, 144, 361, 961, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "2,604",
+   "2,812",
+   "2,500",
+   "2,708"
+  ],
+  "answer": 2,
+  "explanation": "ถอดรากที่สองได้ $2,5,7,12,19,31$ แต่ละตัว = ผลบวกสองตัวก่อนหน้า ถัดไป $19+31=50 \\rightarrow 50^2=2500$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-47",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "1, 39, 5, 33, 17, 27, 37, 21, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "59",
+   "65",
+   "61",
+   "69"
+  ],
+  "answer": 1,
+  "explanation": "อนุกรมซ้อน 2 ชุด ตัวที่ต้องหาอยู่ชุดตำแหน่งคี่ $1,5,17,37$ ผลต่าง $+4,+12,+20$ ถัดไป $+28$: $37+28=65$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-48",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "$\\frac{3}{2}$, $\\frac{2}{5}$, $\\frac{5}{8}$, $\\frac{7}{14}$, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "$\\frac{14}{23}$",
+   "$\\frac{13}{23}$",
+   "$\\frac{12}{23}$",
+   "$\\frac{12}{25}$"
+  ],
+  "answer": 2,
+  "explanation": "เศษ $3,2,5,7$ ตัวถัดไป = ผลบวกสองตัวก่อนหน้า $5+7=12$ ส่วน $2,5,8,14$ ผลต่าง $3,3,6$ (ผลต่างถัดไป = ผลบวกสองผลต่างก่อนหน้า) ถัดไป $3+6=9 \\rightarrow 23$ ได้ $\\frac{12}{23}$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-49",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "$\\frac{3}{7}$, $\\frac{7}{10}$, $\\frac{10}{18}$, $\\frac{17}{29}$, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "$\\frac{27}{50}$",
+   "$\\frac{28}{48}$",
+   "$\\frac{29}{48}$",
+   "$\\frac{27}{48}$"
+  ],
+  "answer": 3,
+  "explanation": "เศษ $3,7,10,17$ ตัวถัดไป = ผลบวกสองตัวก่อนหน้า $10+17=27$ ส่วน $7,10,18,29$ ผลต่าง $3,8,11$ (ผลต่างถัดไป = ผลบวกสองผลต่างก่อนหน้า) ถัดไป $8+11=19 \\rightarrow 48$ ได้ $\\frac{27}{48}$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-50",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "7, 45, 11, 40, 15, 35, 19, 30, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "25",
+   "20",
+   "26",
+   "23"
+  ],
+  "answer": 3,
+  "explanation": "อนุกรมซ้อน 2 ชุด ตัวที่ต้องหาอยู่ชุดตำแหน่งคี่ $7,11,15,19$ (บวกทีละ 4) ถัดไป $23$ (ชุดคู่ $45,40,35,30$ ลดทีละ 5)",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-51",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "$\\frac{2}{2}$, $\\frac{2}{4}$, $\\frac{4}{7}$, $\\frac{6}{12}$, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "$\\frac{10}{22}$",
+   "$\\frac{12}{20}$",
+   "$\\frac{11}{20}$",
+   "$\\frac{10}{20}$"
+  ],
+  "answer": 3,
+  "explanation": "เศษ $2,2,4,6$ ตัวถัดไป = ผลบวกสองตัวก่อนหน้า $4+6=10$ ส่วน $2,4,7,12$ ผลต่าง $2,3,5$ ถัดไป $3+5=8 \\rightarrow 20$ ได้ $\\frac{10}{20}$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-52",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "70000, 35000, 7000, 3500, 700, 350, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "79",
+   "70",
+   "73",
+   "64"
+  ],
+  "answer": 1,
+  "explanation": "สลับ หาร 2 กับ หาร 5 ($70000\\div2=35000,\\ \\div5=7000,\\ \\div2=3500,\\ \\div5=700,\\ \\div2=350$) ถัดไปหาร 5: $70$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-53",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "0.9, 1.1, 1.5, 2.1, 2.9, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "4.0",
+   "3.9",
+   "4.2",
+   "3.7"
+  ],
+  "answer": 1,
+  "explanation": "ผลต่าง $0.2, 0.4, 0.6, 0.8$ ถัดไป $1.0$: $2.9+1.0=3.9$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-54",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "8, 14, 62, 224, 608, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "1,409",
+   "1,511",
+   "1,256",
+   "1,358"
+  ],
+  "answer": 3,
+  "explanation": "ผลต่าง $6,48,162,384 = 6\\times1^3, 6\\times2^3, 6\\times3^3, 6\\times4^3$ ถัดไป $6\\times5^3=750$: $608+750=1358$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-55",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "1, 9, 10, 19, 29, 48, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "68",
+   "80",
+   "74",
+   "77"
+  ],
+  "answer": 3,
+  "explanation": "แต่ละตัว = ผลบวกสองตัวก่อนหน้า ($1+9=10,\\ 9+10=19, \\dots$) ถัดไป $29+48=77$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-56",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "60, 121, 212, 339, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "508",
+   "529",
+   "445",
+   "571"
+  ],
+  "answer": 0,
+  "explanation": "เลขยกกำลังสามลบ 4 ($4^3-4=60,\\ 5^3-4=121,\\ 6^3-4=212,\\ 7^3-4=339$) ถัดไป $8^3-4=508$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-57",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "1.2, 1.3, 1.5, 1.8, 2.2, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "2.5",
+   "2.8",
+   "3.0",
+   "2.7"
+  ],
+  "answer": 3,
+  "explanation": "ผลต่าง $0.1, 0.2, 0.3, 0.4$ ถัดไป $0.5$: $2.2+0.5=2.7$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-58",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "6, 9, 5, 20, 34, 59, 113, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "221",
+   "201",
+   "211",
+   "206"
+  ],
+  "answer": 3,
+  "explanation": "แต่ละตัว = ผลบวกสามตัวก่อนหน้า ($6+9+5=20,\\ 9+5+20=34, \\dots$) ถัดไป $34+59+113=206$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-59",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "5, 16, 50, 153, 463, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "1,394",
+   "1,280",
+   "1,337",
+   "1,508"
+  ],
+  "answer": 0,
+  "explanation": "คูณ 3 แล้วบวกเลขที่เพิ่มขึ้นทีละ 1 ($5\\times3+1=16,\\ 16\\times3+2=50,\\ 50\\times3+3=153,\\ 153\\times3+4=463$) ถัดไป $463\\times3+5=1394$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-60",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "4, 36, 64, 196, 484, 1296, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "3,595",
+   "3,133",
+   "3,210",
+   "3,364"
+  ],
+  "answer": 3,
+  "explanation": "ถอดรากที่สองได้ $2,6,8,14,22,36$ แต่ละตัว = ผลบวกสองตัวก่อนหน้า ถัดไป $22+36=58 \\rightarrow 58^2=3364$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-61",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "2923, 979, 331, 115, 43, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "21",
+   "18",
+   "19",
+   "17"
+  ],
+  "answer": 2,
+  "explanation": "มองย้อนกลับ: ตัวหลัง × 3 − 14 = ตัวหน้า ($43\\times3-14=115,\\ 115\\times3-14=331, \\dots$) ดังนั้นตัวถัดไป $= (43+14)\\div3 = 19$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-62",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "9, 16, 27, 46, 81, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "146",
+   "150",
+   "148",
+   "142"
+  ],
+  "answer": 2,
+  "explanation": "ผลต่าง $7,11,19,35$ ผลต่างชั้นสอง $4,8,16$ (คูณ 2) ถัดไป $32$: $35+32=67,\\ 81+67=148$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-63",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "1, 5, 11, 27, 65, 157, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "349",
+   "359",
+   "379",
+   "369"
+  ],
+  "answer": 2,
+  "explanation": "ตัวถัดไป = 2 × ตัวก่อนหน้า + ตัวก่อนหน้านั้น ($2\\times5+1=11,\\ 2\\times11+5=27,\\ 2\\times27+11=65,\\ 2\\times65+27=157$) ถัดไป $2\\times157+65=379$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-64",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "5, 11, 18, 26, 35, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "43",
+   "45",
+   "46",
+   "47"
+  ],
+  "answer": 1,
+  "explanation": "ผลต่าง $6,7,8,9$ ถัดไป $10$: $35+10=45$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-65",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "13, 18, 27, 44, 77, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "142",
+   "148",
+   "124",
+   "160"
+  ],
+  "answer": 0,
+  "explanation": "ผลต่าง $5,9,17,33$ (คูณ 2 ลบ 1) ถัดไป $33\\times2-1=65$: $77+65=142$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-66",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "2048, 1024, 512, 256, 128, 64, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "32",
+   "35",
+   "33",
+   "34"
+  ],
+  "answer": 0,
+  "explanation": "หาร 2 ทุกครั้ง $64\\div2=32$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-67",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "$\\frac{3}{4}$, $\\frac{7}{8}$, $\\frac{11}{20}$, $\\frac{15}{40}$, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "$\\frac{21}{68}$",
+   "$\\frac{20}{68}$",
+   "$\\frac{19}{68}$",
+   "$\\frac{19}{70}$"
+  ],
+  "answer": 2,
+  "explanation": "เศษบวกทีละ 4 $\\rightarrow 19$ ส่วน $4,8,20,40$ ผลต่าง $+4,+12,+20$ ถัดไป $+28 \\rightarrow 68$ ได้ $\\frac{19}{68}$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-68",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "8, 14, 24, 42, 76, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "151",
+   "142",
+   "148",
+   "133"
+  ],
+  "answer": 1,
+  "explanation": "ผลต่าง $6,10,18,34$ (คูณ 2 ลบ 2) ถัดไป $34\\times2-2=66$: $76+66=142$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-69",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "30, 72, 132, 210, 306, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "404",
+   "428",
+   "420",
+   "444"
+  ],
+  "answer": 2,
+  "explanation": "ผลต่าง $42,60,78,96$ (เพิ่มทีละ 18) ถัดไป $114$: $306+114=420$ (หรือ $5\\times6, 8\\times9, 11\\times12, 14\\times15, 17\\times18 \\rightarrow 20\\times21=420$)",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-70",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "9, 54, 16, 55, 37, 57, 72, 61, 121, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "71",
+   "75",
+   "65",
+   "69"
+  ],
+  "answer": 3,
+  "explanation": "อนุกรมซ้อน 2 ชุด ตัวที่ต้องหาอยู่ชุดตำแหน่งคู่ $54,55,57,61$ ผลต่าง $+1,+2,+4$ ถัดไป $+8$: $61+8=69$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-71",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "7, 11, 17, 27, 45, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "79",
+   "71",
+   "91",
+   "83"
+  ],
+  "answer": 0,
+  "explanation": "ผลต่าง $4,6,10,18$ (คูณ 2 ลบ 2) ถัดไป $18\\times2-2=34$: $45+34=79$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-72",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "20, 22, 31, 52, 90, 150, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "252",
+   "242",
+   "237",
+   "232"
+  ],
+  "answer": 2,
+  "explanation": "ผลต่างชั้นแรก $2,9,21,38,60$ ผลต่างชั้นสอง $7,12,17,22$ (เพิ่มทีละ 5) ถัดไป $27$: $60+27=87,\\ 150+87=237$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-73",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "5, 7, 54, 7, 9, 88, 9, 11, 130, 11, 13, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "180",
+   "192",
+   "168",
+   "186"
+  ],
+  "answer": 0,
+  "explanation": "แบ่งกลุ่มละ 3 ตัว ตัวที่ 3 = (ตัวแรก + 1) × (ตัวที่สอง + 2) ($6\\times9=54,\\ 8\\times11=88,\\ 10\\times13=130$) ถัดไป $(11+1)\\times(13+2)=12\\times15=180$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-74",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "2, 4, 10, 32, 130, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "678",
+   "652",
+   "626",
+   "704"
+  ],
+  "answer": 1,
+  "explanation": "คูณด้วยเลขที่เพิ่มทีละ 1 แล้วบวก 2 ($2\\times1+2=4,\\ 4\\times2+2=10,\\ 10\\times3+2=32,\\ 32\\times4+2=130$) ถัดไป $130\\times5+2=652$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-75",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "2, 27, 10, 22, 34, 17, 74, 12, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "130",
+   "138",
+   "118",
+   "126"
+  ],
+  "answer": 0,
+  "explanation": "อนุกรมซ้อน 2 ชุด ตัวที่ต้องหาอยู่ชุดตำแหน่งคี่ $2,10,34,74$ ผลต่าง $+8,+24,+40$ (เพิ่มทีละ 16) ถัดไป $+56$: $74+56=130$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-76",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "8, 6, 44, 9, 9, 90, 10, 12, 154, 11, 15, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "263",
+   "209",
+   "218",
+   "236"
+  ],
+  "answer": 3,
+  "explanation": "แบ่งกลุ่มละ 3 ตัว ตัวที่ 3 = ตัวที่สองยกกำลังสอง + ตัวแรก ($6^2+8=44,\\ 9^2+9=90,\\ 12^2+10=154$) ถัดไป $15^2+11=236$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-77",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "7, 8, 7, 22, 37, 66, 125, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "219",
+   "228",
+   "210",
+   "237"
+  ],
+  "answer": 1,
+  "explanation": "แต่ละตัว = ผลบวกสามตัวก่อนหน้า ($7+8+7=22,\\ 8+7+22=37, \\dots$) ถัดไป $37+66+125=228$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-78",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "36, 64, 100, 144, 196, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "248",
+   "256",
+   "264",
+   "280"
+  ],
+  "answer": 1,
+  "explanation": "เลขคู่ยกกำลังสอง $6^2,8^2,10^2,12^2,14^2 \\rightarrow 16^2=256$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-79",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "1, 6, 8, 15, 24, 40, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "68",
+   "56",
+   "59",
+   "65"
+  ],
+  "answer": 3,
+  "explanation": "แต่ละตัว = ผลบวกสองตัวก่อนหน้า + 1 ($1+6+1=8,\\ 6+8+1=15, \\dots$) ถัดไป $24+40+1=65$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-80",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "9, 54, 63, 378, 387, 2322, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "2,331",
+   "2,283",
+   "2,379",
+   "2,475"
+  ],
+  "answer": 0,
+  "explanation": "สลับ คูณ 6 กับ บวก 9 ($9\\times6=54,\\ +9=63,\\ \\times6=378,\\ +9=387,\\ \\times6=2322$) ถัดไปบวก 9: $2331$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-81",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "1, 4, 6, 11, 18, 30, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "53",
+   "47",
+   "49",
+   "51"
+  ],
+  "answer": 2,
+  "explanation": "แต่ละตัว = ผลบวกสองตัวก่อนหน้า + 1 ($1+4+1=6,\\ 4+6+1=11, \\dots$) ถัดไป $18+30+1=49$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-82",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "8, 13, 31, 98, 397, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "1,888",
+   "1,990",
+   "2,041",
+   "2,143"
+  ],
+  "answer": 1,
+  "explanation": "คูณด้วยเลขที่เพิ่มทีละ 1 แล้วบวก 5 ($8\\times1+5=13,\\ 13\\times2+5=31,\\ 31\\times3+5=98,\\ 98\\times4+5=397$) ถัดไป $397\\times5+5=1990$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-83",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "10, 40, 14, 41, 18, 43, 22, 47, 26, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "55",
+   "57",
+   "53",
+   "51"
+  ],
+  "answer": 0,
+  "explanation": "อนุกรมซ้อน 2 ชุด ตัวที่ต้องหาอยู่ชุดตำแหน่งคู่ $40,41,43,47$ ผลต่าง $+1,+2,+4$ ถัดไป $+8$: $47+8=55$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-84",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "7, 17, 43, 117, 335, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "1,027",
+   "985",
+   "1,048",
+   "943"
+  ],
+  "answer": 1,
+  "explanation": "คูณ 3 แล้วลบเลขที่เพิ่มทีละ 4 ($7\\times3-4=17,\\ 17\\times3-8=43,\\ 43\\times3-12=117,\\ 117\\times3-16=335$) ถัดไป $335\\times3-20=985$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-85",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "12, 19, 28, 39, 52, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "67",
+   "73",
+   "61",
+   "58"
+  ],
+  "answer": 0,
+  "explanation": "ผลต่าง $7,9,11,13$ ถัดไป $15$: $52+15=67$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-86",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "2, 7, 14, 6, 9, 54, 10, 11, 110, 14, 13, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "209",
+   "200",
+   "182",
+   "155"
+  ],
+  "answer": 2,
+  "explanation": "แบ่งกลุ่มละ 3 ตัว ตัวที่ 3 = ตัวแรก × ตัวที่สอง ($2\\times7=14,\\ 6\\times9=54,\\ 10\\times11=110 \\rightarrow 14\\times13=182$)",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-87",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "3, 6, 3, 6, 3, 6, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "3",
+   "6",
+   "5",
+   "2"
+  ],
+  "answer": 0,
+  "explanation": "สลับ 3 กับ 6 ซ้ำไปเรื่อย ๆ ถัดไปคือ $3$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-88",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "3, 7, 3, 13, 23, 39, 75, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "137",
+   "149",
+   "143",
+   "125"
+  ],
+  "answer": 0,
+  "explanation": "แต่ละตัว = ผลบวกสามตัวก่อนหน้า ($3+7+3=13,\\ 7+3+13=23, \\dots$) ถัดไป $23+39+75=137$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-89",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "2194, 736, 250, 88, 34, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "16",
+   "19",
+   "15",
+   "18"
+  ],
+  "answer": 0,
+  "explanation": "มองย้อนกลับ: ตัวหลัง × 3 − 14 = ตัวหน้า ($34\\times3-14=88,\\ 88\\times3-14=250, \\dots$) ดังนั้นตัวถัดไป $= (34+14)\\div3 = 16$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-90",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "2, 4, 8, 14, 26, 48, 88, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "171",
+   "156",
+   "165",
+   "162"
+  ],
+  "answer": 3,
+  "explanation": "แต่ละตัว = ผลบวกสามตัวก่อนหน้า ($2+4+8=14,\\ 4+8+14=26, \\dots$) ถัดไป $26+48+88=162$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-91",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "14, 18, 34, 70, 134, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "230",
+   "238",
+   "226",
+   "234"
+  ],
+  "answer": 3,
+  "explanation": "ผลต่าง $4,16,36,64 = 2^2,4^2,6^2,8^2$ ถัดไป $10^2=100$: $134+100=234$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-92",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "2, 4, -1, -2, -7, -14, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "-19",
+   "-22",
+   "-21",
+   "-16"
+  ],
+  "answer": 0,
+  "explanation": "สลับ คูณ 2 กับ ลบ 5 ($2\\times2=4,\\ 4-5=-1,\\ -1\\times2=-2,\\ -2-5=-7,\\ -7\\times2=-14$) ถัดไปลบ 5: $-19$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-93",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "7, 35, 42, 210, 217, 1085, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "1,069",
+   "1,115",
+   "1,092",
+   "1,138"
+  ],
+  "answer": 2,
+  "explanation": "สลับ คูณ 5 กับ บวก 7 ($7\\times5=35,\\ +7=42,\\ \\times5=210,\\ +7=217,\\ \\times5=1085$) ถัดไปบวก 7: $1092$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-94",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "52, 67, 84, 103, 124, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "159",
+   "141",
+   "147",
+   "135"
+  ],
+  "answer": 2,
+  "explanation": "ผลต่าง $15,17,19,21$ ถัดไป $23$: $124+23=147$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-95",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "3, 12, 40, 125, 381, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "1,175",
+   "1,075",
+   "1,200",
+   "1,150"
+  ],
+  "answer": 3,
+  "explanation": "คูณ 3 แล้วบวกเลขที่เพิ่มขึ้นทีละ 1 ($3\\times3+3=12,\\ 12\\times3+4=40,\\ 40\\times3+5=125,\\ 125\\times3+6=381$) ถัดไป $381\\times3+7=1150$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-96",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "3, 7, 52, 7, 12, 151, 11, 17, 300, 15, 22, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "510",
+   "521",
+   "488",
+   "499"
+  ],
+  "answer": 3,
+  "explanation": "แบ่งกลุ่มละ 3 ตัว ตัวที่ 3 = ตัวที่สองยกกำลังสอง + ตัวแรก ($7^2+3=52,\\ 12^2+7=151,\\ 17^2+11=300$) ถัดไป $22^2+15=499$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-97",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "5, 12, 27, 58, 121, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "248",
+   "262",
+   "255",
+   "269"
+  ],
+  "answer": 0,
+  "explanation": "คูณ 2 แล้วบวกเลขที่เพิ่มขึ้นทีละ 1 ($5\\times2+2=12,\\ 12\\times2+3=27,\\ 27\\times2+4=58,\\ 58\\times2+5=121$) ถัดไป $121\\times2+6=248$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-98",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "12, 14, 18, 27, 44, 72, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "118",
+   "114",
+   "116",
+   "108"
+  ],
+  "answer": 1,
+  "explanation": "ผลต่างชั้นแรก $2,4,9,17,28$ ผลต่างชั้นสอง $2,5,8,11$ (เพิ่มทีละ 3) ถัดไป $14$: $28+14=42,\\ 72+42=114$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-99",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "8, 3, 14, 31, 76, 183, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "484",
+   "414",
+   "400",
+   "442"
+  ],
+  "answer": 3,
+  "explanation": "ตัวถัดไป = 2 × ตัวก่อนหน้า + ตัวก่อนหน้านั้น ($2\\times3+8=14,\\ 2\\times14+3=31,\\ 2\\times31+14=76,\\ 2\\times76+31=183$) ถัดไป $2\\times183+76=442$",
+  "shortcut": ""
+ },
+ {
+  "id": "exkp70_series-100",
+  "category": "analytical",
+  "categoryName": "ความสามารถในการคิดวิเคราะห์",
+  "subtopic": "อนุกรม",
+  "question": "3, 9, 18, 5, 10, 35, 7, 11, 60, 9, 12, ... ตัวเลขถัดไปคือข้อใด",
+  "options": [
+   "87",
+   "91",
+   "97",
+   "93"
+  ],
+  "answer": 3,
+  "explanation": "แบ่งกลุ่มละ 3 ตัว ตัวที่ 3 = ตัวแรกยกกำลังสอง + ตัวที่สอง ($3^2+9=18,\\ 5^2+10=35,\\ 7^2+11=60$) ถัดไป $9^2+12=93$",
+  "shortcut": ""
  }
 ];
